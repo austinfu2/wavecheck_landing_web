@@ -222,6 +222,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   transition: opacity 180ms ease, color 180ms ease;
 }
 .nav__link:hover { opacity: 1; color: var(--orange-bright); }
+@media (max-width: 640px) { .nav__link--desktop { display: none; } }
 @media (max-width: 420px) { .nav__link { display: none; } }   /* no room beside Download; the footer links stay */
 
 /* ── Hero (DARK) ─────────────────────────────────────────────────────────── */
@@ -1058,6 +1059,299 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 .outro .cta-row { justify-content: center; margin-top: 36px; }
 
+/* ── Desktop QR card in #download ──────────────────────────────────────── */
+.download-qr {
+  margin: 28px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px 12px 12px;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.download-qr img {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  display: block;
+}
+.download-qr__title {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+  color: var(--ink);
+}
+.download-qr__sub {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--on-light-muted);
+  margin: 3px 0 0;
+  max-width: 22ch;
+}
+@media (max-width: 768px) { .download-qr { display: none; } }
+
+/* ── Section: For Surf Houses & Schools (DARK) ─────────────────────────── */
+.partners {
+  background: var(--ink-deep);
+  color: var(--on-dark);
+}
+.partners__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (max-width: 860px) { .partners__grid { grid-template-columns: 1fr; } }
+.partners__points {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.partners__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--on-dark-muted);
+}
+.partners__points li strong { color: var(--on-dark); }
+.partners__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.partners__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-partner-primary {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  transition: transform 160ms ease, background 160ms ease;
+}
+.btn-partner-primary:hover { transform: translateY(-1px); background: var(--orange-bright); }
+.btn-partner-ghost {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 248, 234, 0.25);
+  color: var(--on-dark);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.btn-partner-ghost:hover {
+  border-color: var(--on-dark);
+  background: rgba(250, 248, 234, 0.08);
+}
+.partner-preview {
+  background: rgba(250, 248, 234, 0.05);
+  border: 1px solid var(--on-dark-faint);
+  border-radius: 20px;
+  padding: 20px;
+}
+.partner-preview__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--on-dark-faint);
+}
+.partner-preview__eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #79CBD3;
+  margin: 0;
+}
+.partner-preview__name {
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--on-dark);
+  margin: 4px 0 0;
+}
+.partner-preview__pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 142, 125, 0.25);
+  color: #79CBD3;
+  white-space: nowrap;
+}
+.partner-preview__rows {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.partner-preview__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(250, 248, 234, 0.04);
+  border: 1px solid rgba(250, 248, 234, 0.08);
+}
+.partner-preview__level {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  margin: 0;
+}
+.partner-preview__spot {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--on-dark);
+  margin: 2px 0 0;
+}
+.partner-preview__meta {
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--on-dark-muted);
+  margin: 2px 0 0;
+}
+.partner-preview__score {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.partner-preview__foot {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--on-dark-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Daily picks chips inside #spots ───────────────────────────────────── */
+.spots__boards-label {
+  margin: 36px 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #79CBD3;
+}
+.spot-chip--board {
+  background: rgba(10, 142, 125, 0.18);
+  border-color: rgba(121, 203, 211, 0.35);
+  color: var(--cream);
+}
+.spot-chip--board:hover {
+  background: rgba(10, 142, 125, 0.35);
+  border-color: #79CBD3;
+}
+
+/* ── Section: Simple Pricing (CREAM) ───────────────────────────────────── */
+.pricing {
+  background: var(--cream);
+  color: var(--on-light);
+  padding-top: 0;
+}
+.pricing__head {
+  text-align: center;
+  max-width: 54ch;
+  margin: 0 auto;
+  padding-top: 56px;
+  border-top: 1px solid var(--on-light-faint);
+}
+.pricing__grid {
+  margin: 36px auto 0;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 700px) { .pricing__grid { grid-template-columns: 1fr; } }
+.plan-card {
+  background: #fff;
+  border: 1px solid var(--on-light-faint);
+  border-radius: 20px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.plan-card--pro {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-color: var(--ink);
+}
+.plan-card__tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0;
+}
+.plan-card--pro .plan-card__tag { color: var(--orange); }
+.plan-card__price {
+  font-family: var(--display);
+  font-size: 36px;
+  line-height: 1;
+  margin: 0;
+}
+.plan-card__sub {
+  font-size: 13px;
+  color: var(--on-light-muted);
+  margin: -6px 0 4px;
+}
+.plan-card--pro .plan-card__sub { color: var(--on-dark-muted); }
+.plan-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.plan-card__list li::before {
+  content: '✓ ';
+  color: var(--teal);
+  font-weight: 700;
+}
+.plan-card--pro .plan-card__list li::before { color: var(--orange); }
+
 /* ── Footer (DARK) ─────────────────────────────────────────────────────── */
 .footer {
   padding: 36px var(--gutter) 44px;
@@ -1124,6 +1418,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     </a>
     <div class="nav__right">
       <a href="/surf-forecast" class="nav__link">Surf forecasts</a>
+      <a href="#partners" class="nav__link nav__link--desktop">For Surf Houses</a>
       <a href="#download" class="nav__cta" id="navCta"
          data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=nav-landing&amp;mt=8"
          data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dnav%26utm_campaign%3Dlanding">Download</a>
@@ -1237,12 +1532,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         <p class="prop__copy">Log every paddle. Browse what others surfed at the same spot.</p>
       </a>
 
-      <a href="#leaderboards" class="prop reveal">
+      <a href="#partners" class="prop reveal">
         <div class="prop__icon">
-          <svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 6H4v2a3 3 0 003 3"/><path d="M17 6h3v2a3 3 0 01-3 3"/><line x1="12" y1="13" x2="12" y2="18"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
         </div>
-        <h3 class="prop__title">Leaderboards</h3>
-        <p class="prop__copy">Rank by sessions logged — at your spot, your area, or your country.</p>
+        <h3 class="prop__title">Stay &amp; Rent</h3>
+        <p class="prop__copy">Live cams, wetsuit tips, and local surf houses and rentals right beside the forecast.</p>
       </a>
 
     </div>
@@ -1427,43 +1722,67 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </section>
 
-<!-- ─── LEADERBOARDS (DARK) ──────────────────────────────────────────── -->
-<section class="section leader" id="leaderboards">
-  <div class="container leader__grid">
+<!-- ─── FOR SURF HOUSES & SCHOOLS (DARK) ─────────────────────────────── -->
+<section class="section partners" id="partners">
+  <div class="container partners__grid">
     <div class="reveal">
-      <p class="eyebrow eyebrow--orange">Leaderboards</p>
+      <p class="eyebrow eyebrow--orange">For surf houses &amp; schools</p>
       <h2 class="display display--l">
-        Who's actually<br>
-        <span style="color: var(--orange)">surfing the most?</span>
+        Turn every swell<br>
+        into <span style="color: var(--orange)">booked guests.</span>
       </h2>
       <p class="lede lede--dark">
-        Ranked by sessions logged at your spot, your area, or your whole
-        country. Switch the scope and see where you land.
+        Traveling surfers already check WaveCheck to figure out where to surf for their board and level. List your surf house, camp, or school right beside the breaks you surf with zero booking commissions.
       </p>
+      <ul class="partners__points">
+        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Free verified listing</strong> in the Stay &amp; Rent tab and on Google-indexed spot pages, linking straight to your website, Instagram, and WhatsApp.</span></li>
+        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Free live lobby TV &amp; website widget</strong> showing today's tides, wetsuit advice, and best breaks by skill level with walking distance from your door.</span></li>
+        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Built for beginners &amp; travelers</strong> so guests know what to expect before they even pack their bags.</span></li>
+      </ul>
+      <div class="partners__actions">
+        <a class="btn-partner-primary" href="mailto:hello@wavecheck.surf?subject=Partner%20my%20surf%20house%20with%20WaveCheck">List your surf house free</a>
+        <a class="btn-partner-ghost" href="/board/peniche">See a live area board →</a>
+      </div>
     </div>
 
     <div class="reveal">
-      <div class="leader-scope" aria-hidden="true">
-        <span class="leader-scope__chip">Spot</span>
-        <span class="leader-scope__chip leader-scope__chip--active">Area</span>
-        <span class="leader-scope__chip">Country</span>
-      </div>
-      <p style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--on-dark-muted); margin: 0 0 10px;">Peniche · This month</p>
-      <div class="leaderboard">
-        <div class="leader-row leader-row--gold">
-          <div class="leader-row__rank">1</div>
-          <p class="leader-row__name">Tiago M.</p>
-          <div class="leader-row__count"><b>24</b><span>sessions</span></div>
+      <div class="partner-preview">
+        <div class="partner-preview__top">
+          <div>
+            <p class="partner-preview__eyebrow">Live lobby &amp; website display</p>
+            <p class="partner-preview__name">Your Surf House</p>
+          </div>
+          <span class="partner-preview__pill">0% Commission</span>
         </div>
-        <div class="leader-row leader-row--silver">
-          <div class="leader-row__rank">2</div>
-          <p class="leader-row__name">Inês S.</p>
-          <div class="leader-row__count"><b>21</b><span>sessions</span></div>
+        <div class="partner-preview__rows">
+          <div class="partner-preview__row">
+            <div>
+              <p class="partner-preview__level">Beginner · Soft Top</p>
+              <p class="partner-preview__spot">Cantinho da Baía</p>
+              <p class="partner-preview__meta">4 min walk · 0.9m @ 11s · Clean · Best 09:00</p>
+            </div>
+            <div class="partner-preview__score" style="background: #4CAF50;">8</div>
+          </div>
+          <div class="partner-preview__row">
+            <div>
+              <p class="partner-preview__level">Intermediate · Shortboard</p>
+              <p class="partner-preview__spot">Praia do Lagide</p>
+              <p class="partner-preview__meta">6 min walk · 1.5m @ 12s · Offshore · Best 09:00</p>
+            </div>
+            <div class="partner-preview__score" style="background: #3B82F6;">7</div>
+          </div>
+          <div class="partner-preview__row">
+            <div>
+              <p class="partner-preview__level">Advanced · Shortboard</p>
+              <p class="partner-preview__spot">Praia dos Supertubos</p>
+              <p class="partner-preview__meta">8 min drive · 1.9m @ 13s · Clean · Best 10:00</p>
+            </div>
+            <div class="partner-preview__score" style="background: #4CAF50;">8</div>
+          </div>
         </div>
-        <div class="leader-row leader-row--bronze leader-row--me">
-          <div class="leader-row__rank">3</div>
-          <p class="leader-row__name">You</p>
-          <div class="leader-row__count"><b>18</b><span>sessions</span></div>
+        <div class="partner-preview__foot">
+          <span>Live Tide Curve · 16°C · 4/3mm</span>
+          <span>Updated hourly</span>
         </div>
       </div>
     </div>
@@ -1492,6 +1811,16 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       <a class="spot-chip" href="/surf-forecast/portugal/praia-do-norte-nazare-78">Nazaré</a>
       <a class="spot-chip" href="/surf-forecast/portugal/ribeira-d-ilhas-4082">Ribeira d'Ilhas</a>
       <a class="spot-chip" href="/surf-forecast">Browse all 2,600+ spots →</a>
+    </div>
+
+    <p class="spots__boards-label">Where to surf today · Daily picks by skill level</p>
+    <div class="spots__chips" style="margin-top: 0;">
+      <a class="spot-chip spot-chip--board" href="/board/peniche">Peniche</a>
+      <a class="spot-chip spot-chip--board" href="/board/ericeira">Ericeira</a>
+      <a class="spot-chip spot-chip--board" href="/board/lisbon">Lisbon</a>
+      <a class="spot-chip spot-chip--board" href="/board/algarve">Algarve</a>
+      <a class="spot-chip spot-chip--board" href="/board/landes">Landes</a>
+      <a class="spot-chip spot-chip--board" href="/board/bali">Bali</a>
     </div>
   </div>
 </section>
@@ -1565,6 +1894,40 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </section>
 
+<!-- ─── SIMPLE PRICING (CREAM) ───────────────────────────────────────── -->
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="pricing__head reveal">
+      <p class="eyebrow eyebrow--teal">Simple pricing</p>
+      <h2 class="display display--l">Start free. Upgrade when you want more days.</h2>
+    </div>
+    <div class="pricing__grid">
+      <div class="plan-card reveal">
+        <p class="plan-card__tag">Free</p>
+        <p class="plan-card__price">$0</p>
+        <p class="plan-card__sub">Everything you need for this weekend's surf</p>
+        <ul class="plan-card__list">
+          <li>3-day forecasts scored for your board &amp; level</li>
+          <li>Up to 5 favorite spots worldwide</li>
+          <li>Live cams, tide charts &amp; wetsuit guidance</li>
+          <li>Session logging, surf journal &amp; Stay &amp; Rent guide</li>
+        </ul>
+      </div>
+      <div class="plan-card plan-card--pro reveal">
+        <p class="plan-card__tag">WaveCheck Pro</p>
+        <p class="plan-card__price">$4.99<span style="font-size: 16px; font-family: var(--body); font-weight: 500;">/mo</span></p>
+        <p class="plan-card__sub">Or $49.99/year (save 17%) · Cancel anytime</p>
+        <ul class="plan-card__list">
+          <li>Full 10-day personalized forecasts</li>
+          <li>Evening-before Smart Alerts &amp; Trip Alerts</li>
+          <li>Unlimited favorite spots &amp; custom per-spot rules</li>
+          <li>5-day Daily Digest of where to paddle out</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─── OUTRO + FINAL CTA (DARK) ─────────────────────────────────────── -->
 <section class="outro reveal" id="download">
   <div class="container">
@@ -1598,6 +1961,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         </span>
       </a>
     </div>
+
+    <div class="download-qr">
+      <img src="qr_download.svg" alt="QR code to download WaveCheck" width="84" height="84" loading="lazy">
+      <div>
+        <p class="download-qr__title">Get WaveCheck</p>
+        <p class="download-qr__sub">Scan with your phone camera to download on iOS or Android.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1620,10 +1991,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       <a href="/surf-forecast/south-africa">South Africa</a>
     </nav>
     <div class="footer__links">
-      <a href="mailto:support@wavecheck.surf">Contact</a>
+      <a href="#partners">For Surf Houses</a>
+      <a href="/board/peniche">Daily Picks</a>
+      <a href="mailto:hello@wavecheck.surf">Partnerships</a>
+      <a href="mailto:support@wavecheck.surf">Support</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="https://instagram.com/wavecheck.surf" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://instagram.com/wavecheck.app" target="_blank" rel="noopener">Instagram</a>
     </div>
     <div class="footer__credit">© 2026 WaveCheck · Made with ♥ in Ferrel, Portugal</div>
   </div>
@@ -1744,7 +2118,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 (function () {
   const nav = document.getElementById('nav');
   if (!nav || !('IntersectionObserver' in window)) return;
-  const creamSelectors = '.scoring, .sessions, .reviews';
+  const creamSelectors = '.scoring, .sessions, .reviews, .pricing';
   const creamObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
@@ -1761,7 +2135,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       }
     });
   }, { threshold: [0, 0.3, 0.7] });
-  document.querySelectorAll('.hero, .props, .alerts, .leader, .spots, .outro').forEach((el) => darkObserver.observe(el));
+  document.querySelectorAll('.hero, .props, .alerts, .partners, .spots, .outro').forEach((el) => darkObserver.observe(el));
 })();
 </script>
 
