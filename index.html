@@ -1351,6 +1351,121 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   font-weight: 700;
 }
 .plan-card--pro .plan-card__list li::before { color: var(--orange); }
+.plan-card__cta {
+  margin-top: auto;
+  padding: 13px 18px;
+  border-radius: 12px;
+  text-align: center;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--ink);
+  color: var(--cream);
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+.plan-card__cta:hover { transform: translateY(-1px); opacity: 0.92; }
+.plan-card__cta--pro {
+  background: var(--orange);
+  color: var(--ink);
+}
+.plan-card__cta--pro:hover { background: var(--orange-bright); opacity: 1; }
+
+/* ── Hero quick daily-board links ──────────────────────────────────────── */
+.hero__boards {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--on-dark-muted);
+}
+.hero__board-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 142, 125, 0.2);
+  border: 1px solid rgba(121, 203, 211, 0.3);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.hero__board-chip:hover {
+  background: rgba(10, 142, 125, 0.36);
+  border-color: #79CBD3;
+}
+
+/* ── Sticky mobile download bar ────────────────────────────────────────── */
+.mobile-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(24, 40, 53, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(250, 248, 234, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    transform: translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 240ms ease, opacity 240ms ease;
+  }
+  .mobile-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-bar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .mobile-bar__brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+  .mobile-bar__title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 15px;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .mobile-bar__sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--on-dark-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-bar__cta {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+  }
+}
 
 /* ── Footer (DARK) ─────────────────────────────────────────────────────── */
 .footer {
@@ -1484,6 +1599,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       </div>
 
       <a class="hero__explore" href="/surf-forecast">Or check a live spot forecast on the web →</a>
+      <div class="hero__boards" aria-label="Today's picks by area">
+        <span>Today's picks:</span>
+        <a class="hero__board-chip" href="/board/peniche">Peniche</a>
+        <a class="hero__board-chip" href="/board/ericeira">Ericeira</a>
+        <a class="hero__board-chip" href="/board/lisbon">Lisbon</a>
+        <a class="hero__board-chip" href="/board/bali">Bali</a>
+      </div>
     </div>
 
     <div class="hero__device">
@@ -1912,6 +2034,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
           <li>1 free spot alert (evening-before push)</li>
           <li>Live cams, tide charts, wetsuit advice &amp; Stay &amp; Rent</li>
         </ul>
+        <a class="plan-card__cta" href="#download" data-store-cta
+           data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=pricing-free&amp;mt=8"
+           data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dpricing_free%26utm_campaign%3Dlanding">Download Free</a>
       </div>
       <div class="plan-card plan-card--pro reveal">
         <p class="plan-card__tag">WaveCheck Pro</p>
@@ -1923,6 +2048,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
           <li>Unlimited favorite spots &amp; custom per-spot rules</li>
           <li>5-day Daily Digest of where to paddle out</li>
         </ul>
+        <a class="plan-card__cta plan-card__cta--pro" href="#download" data-store-cta
+           data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=pricing-pro&amp;mt=8"
+           data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dpricing_pro%26utm_campaign%3Dlanding">Start 7-Day Free Trial</a>
       </div>
     </div>
   </div>
@@ -2003,29 +2131,67 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </footer>
 
+<!-- ─── STICKY MOBILE DOWNLOAD BAR ────────────────────────────────────── -->
+<div class="mobile-bar" id="mobileBar" aria-label="Download WaveCheck">
+  <div class="mobile-bar__brand">
+    <img src="splash_logo_sm.webp" alt="WaveCheck" width="34" height="34">
+    <div>
+      <p class="mobile-bar__title">WaveCheck</p>
+      <p class="mobile-bar__sub">Free · 2,600+ spots scored</p>
+    </div>
+  </div>
+  <a class="mobile-bar__cta" href="#download" data-store-cta
+     data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=mobile-bar&amp;mt=8"
+     data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dmobile_bar%26utm_campaign%3Dlanding">Get the app</a>
+</div>
+
 <script>
-// Platform-aware nav CTA — on a phone, "Download" goes straight to that
+// Platform-aware store CTAs — on a phone, download CTAs go straight to that
 // platform's store instead of scrolling to the dual-badge section. Desktop
-// and unknown UAs keep the #download scroll fallback (both badges shown
-// there), so no one is ever sent to the wrong store.
+// and unknown UAs keep the #download scroll fallback.
 (function () {
-  const cta = document.getElementById('navCta');
-  if (!cta) return;
   const ua = navigator.userAgent || navigator.vendor || '';
   const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
     // iPadOS 13+ reports as Mac; disambiguate by touch support.
     (/Macintosh/i.test(ua) && 'ontouchend' in document);
   const isAndroid = /Android/i.test(ua);
 
-  if (isIOS && cta.dataset.ios) {
-    cta.href = cta.dataset.ios;
-    cta.textContent = 'Get the app';
-  } else if (isAndroid && cta.dataset.android) {
-    cta.href = cta.dataset.android;
-    cta.textContent = 'Get the app';
+  const navCta = document.getElementById('navCta');
+  if (navCta) {
+    if (isIOS && navCta.dataset.ios) {
+      navCta.href = navCta.dataset.ios;
+      navCta.textContent = 'Get the app';
+    } else if (isAndroid && navCta.dataset.android) {
+      navCta.href = navCta.dataset.android;
+      navCta.textContent = 'Get the app';
+    }
   }
-  // else: leave href="#download" and label "Download" — desktop visitors
-  // scroll to the section and pick their platform.
+
+  document.querySelectorAll('[data-store-cta]').forEach((el) => {
+    if (isIOS && el.dataset.ios) {
+      el.href = el.dataset.ios;
+    } else if (isAndroid && el.dataset.android) {
+      el.href = el.dataset.android;
+    }
+  });
+
+  // Show sticky mobile bar only after scrolling past #hero and before #download.
+  const bar = document.getElementById('mobileBar');
+  const hero = document.getElementById('hero');
+  const outro = document.getElementById('download');
+  if (bar && hero && outro && 'IntersectionObserver' in window) {
+    let heroVisible = true;
+    let outroVisible = false;
+    const sync = () => bar.classList.toggle('is-visible', !heroVisible && !outroVisible);
+    new IntersectionObserver((entries) => {
+      heroVisible = entries[0].isIntersecting;
+      sync();
+    }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver((entries) => {
+      outroVisible = entries[0].isIntersecting;
+      sync();
+    }, { threshold: 0.1 }).observe(outro);
+  }
 })();
 
 // Interactive "Same wave, different scores" profile switcher
