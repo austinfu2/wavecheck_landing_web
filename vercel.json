@@ -24,6 +24,7 @@
     { "source": "/forecast/:id", "destination": "/app-redirect" },
     { "source": "/surf-forecast",        "destination": "https://wavecheck-forecast.vercel.app/surf-forecast" },
     { "source": "/surf-forecast/:path*", "destination": "https://wavecheck-forecast.vercel.app/surf-forecast/:path*" },
+    { "source": "/board/:path*",         "destination": "https://wavecheck-forecast.vercel.app/board/:path*" },
     { "source": "/api/forecast",         "destination": "https://wavecheck-forecast.vercel.app/api/forecast" },
     { "source": "/sitemap.xml",          "destination": "https://wavecheck-forecast.vercel.app/sitemap.xml" },
     { "source": "/robots.txt",           "destination": "https://wavecheck-forecast.vercel.app/robots.txt" }
