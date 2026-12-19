@@ -255,8 +255,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .hero__grid > *,
 .scoring__grid > *,
 .alerts__grid > *,
-.sessions__grid > *,
-.partners__grid > * { min-width: 0; }
+.sessions__grid > * { min-width: 0; }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; gap: 48px; }
 }
@@ -1049,186 +1048,19 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   border-top: 1px dashed var(--on-light-faint);
 }
 
-/* ── Section: For Surf Houses & Schools (DARK) ─────────────────────────── */
-.partners {
-  background:
-    radial-gradient(ellipse 52% 48% at 80% 45%, rgba(10, 142, 125, 0.13), transparent 68%),
-    var(--ink-deep);
-  color: var(--on-dark);
-}
-.partners__grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
-}
-@media (max-width: 860px) { .partners__grid { grid-template-columns: 1fr; } }
-.partners__points {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.partners__points li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.48;
-  color: var(--on-dark-muted);
-}
-.partners__points li strong { color: var(--on-dark); }
-.partners__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--teal-bright);
-  margin-top: 7px;
-  flex-shrink: 0;
-}
-.partners__actions {
-  margin-top: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.btn-partner-primary {
-  font-family: var(--body);
-  font-weight: 700;
-  font-size: 14px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: #182835;
-  transition: transform 160ms ease, background 160ms ease;
-}
-.btn-partner-primary:hover { transform: translateY(-1px); background: var(--orange-bright); }
-.btn-partner-ghost {
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 14px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(250, 248, 234, 0.25);
-  color: var(--on-dark);
-  transition: border-color 160ms ease, background 160ms ease;
-}
-.btn-partner-ghost:hover {
-  border-color: var(--on-dark);
-  background: rgba(250, 248, 234, 0.08);
-}
-
-.partner-preview {
-  background: rgba(250, 248, 234, 0.045);
-  border: 1px solid var(--on-dark-faint);
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
-}
-.partner-preview__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--on-dark-faint);
-}
-.partner-preview__eyebrow {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #79CBD3;
-  margin: 0;
-}
-.partner-preview__name {
-  font-family: var(--display);
-  font-size: 22px;
-  color: var(--on-dark);
-  margin: 4px 0 0;
-}
-.partner-preview__pill {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(10, 142, 125, 0.28);
-  color: #88D9E0;
-  white-space: nowrap;
-}
-.partner-preview__rows {
-  margin-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.partner-preview__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(250, 248, 234, 0.045);
-  border: 1px solid rgba(250, 248, 234, 0.08);
-}
-.partner-preview__level {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-  margin: 0;
-}
-.partner-preview__spot {
-  font-family: var(--body);
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--on-dark);
-  margin: 2px 0 0;
-}
-.partner-preview__meta {
-  font-family: var(--body);
-  font-size: 12px;
-  color: var(--on-dark-muted);
-  margin: 2px 0 0;
-}
-.partner-preview__score {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 16px;
-  color: #fff;
-  flex-shrink: 0;
-}
-.partner-preview__foot {
-  margin: 14px 0 0;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--on-dark-muted);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* ── Section: Simple Pricing (CREAM) ───────────────────────────────────── */
+/* ── Section: Simple Pricing (CREAM -> smooth dark wave into outro) ────── */
 .pricing {
   background: var(--cream);
   color: var(--on-light);
+  padding-top: 0;
   padding-bottom: clamp(104px, 12vw, 152px);
 }
 .pricing__head {
   text-align: center;
   max-width: 56ch;
   margin: 0 auto;
+  padding-top: clamp(56px, 7vw, 84px);
+  border-top: 1px solid var(--on-light-faint);
 }
 .pricing__grid {
   margin: 40px auto 0;
@@ -1531,8 +1363,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     </a>
     <div class="nav__right">
       <a href="/surf-forecast" class="nav__link">Surf forecasts</a>
-      <a href="#partners" class="nav__link nav__link--desktop">For Surf Houses</a>
       <a href="#pricing" class="nav__link nav__link--desktop">Pricing</a>
+      <a href="/partners" class="nav__link nav__link--desktop">For Surf Houses</a>
       <a href="#download" class="nav__cta" id="navCta"
          data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=nav-landing&amp;mt=8"
          data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dnav%26utm_campaign%3Dlanding">Download</a>
@@ -1657,12 +1489,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
           <p class="prop__copy">Log your surfs automatically. See what others rode at your break.</p>
         </a>
 
-        <a href="#partners" class="prop reveal">
+        <a href="#spots" class="prop reveal">
           <div class="prop__icon">
-            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 010 18 14 14 0 010-18z"/></svg>
           </div>
-          <h3 class="prop__title">Stay &amp; Rent</h3>
-          <p class="prop__copy">Live cams, wetsuit calls, and local surf houses right beside the forecast.</p>
+          <h3 class="prop__title">2,600+ spots</h3>
+          <p class="prop__copy">Live cams, tides, wetsuit calls, and local breaks wherever you travel.</p>
         </a>
 
       </div>
@@ -1953,73 +1785,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </section>
 
-<!-- ─── FOR SURF HOUSES & SCHOOLS (DARK) ─────────────────────────────── -->
-<section class="section partners" id="partners" data-nav-theme="dark">
-  <div class="container partners__grid">
-    <div class="reveal">
-      <p class="eyebrow eyebrow--orange">For surf houses &amp; schools</p>
-      <h2 class="display display--l">
-        Turn every swell<br>
-        into <span style="color: var(--orange)">booked guests.</span>
-      </h2>
-      <p class="lede lede--dark">
-        Put your surf house, camp, or school right beside the breaks your guests check every day. Zero commissions.
-      </p>
-      <ul class="partners__points">
-        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Free verified listing</strong> in Stay &amp; Rent and local spot pages, linking straight to your site, IG, and WhatsApp.</span></li>
-        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Free lobby TV &amp; site board</strong> with today's best breaks by level, tides, wetsuit calls, and walk times.</span></li>
-        <li><span class="partners__dot" aria-hidden="true"></span><span><strong>Built for surf travelers</strong> so guests match with the right breaks before they even pack.</span></li>
-      </ul>
-      <div class="partners__actions">
-        <a class="btn-partner-primary" href="mailto:hello@wavecheck.surf?subject=Partner%20my%20surf%20house%20with%20WaveCheck">List your surf house free</a>
-        <a class="btn-partner-ghost" href="/board/peniche">See a live area board →</a>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="partner-preview">
-        <div class="partner-preview__top">
-          <div>
-            <p class="partner-preview__eyebrow">Live lobby &amp; website display</p>
-            <p class="partner-preview__name">Your Surf House</p>
-          </div>
-          <span class="partner-preview__pill">0% Commission</span>
-        </div>
-        <div class="partner-preview__rows">
-          <div class="partner-preview__row">
-            <div>
-              <p class="partner-preview__level">Beginner · Soft Top</p>
-              <p class="partner-preview__spot">Cantinho da Baía</p>
-              <p class="partner-preview__meta">4 min walk · 0.9m @ 11s · Clean · Best 09:00</p>
-            </div>
-            <div class="partner-preview__score" style="background: #4CAF50;">8</div>
-          </div>
-          <div class="partner-preview__row">
-            <div>
-              <p class="partner-preview__level">Intermediate · Shortboard</p>
-              <p class="partner-preview__spot">Praia do Lagide</p>
-              <p class="partner-preview__meta">6 min walk · 1.5m @ 12s · Offshore · Best 09:00</p>
-            </div>
-            <div class="partner-preview__score" style="background: #3B82F6;">7</div>
-          </div>
-          <div class="partner-preview__row">
-            <div>
-              <p class="partner-preview__level">Advanced · Shortboard</p>
-              <p class="partner-preview__spot">Praia dos Supertubos</p>
-              <p class="partner-preview__meta">8 min drive · 1.9m @ 13s · Clean · Best 10:00</p>
-            </div>
-            <div class="partner-preview__score" style="background: #4CAF50;">8</div>
-          </div>
-        </div>
-        <div class="partner-preview__foot">
-          <span>Live Tides · 16°C · 4/3mm</span>
-          <span>Updated hourly</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ─── SIMPLE PRICING (CREAM -> smooth dark wave into outro) ────────── -->
 <section class="section pricing" id="pricing" data-nav-theme="cream">
   <div class="container">
@@ -2129,7 +1894,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       <a href="/surf-forecast/south-africa">South Africa</a>
     </nav>
     <div class="footer__links">
-      <a href="#partners">For Surf Houses</a>
+      <a href="/partners">For Surf Houses</a>
       <a href="#pricing">Pricing</a>
       <a href="/board/peniche">Daily Picks</a>
       <a href="mailto:hello@wavecheck.surf">Partnerships</a>
