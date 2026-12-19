@@ -7,14 +7,12 @@
 <meta name="apple-itunes-app" content="app-id=6759298516">
 <meta name="description" content="Every hour scored 0–10 for your board and skill level across 2,600+ surf spots so you know in seconds where to surf, when to go, and when to skip.">
 
-<!-- Icons (realfavicongenerator set). All live in the repo root next to
-     index.html. The 16/32/48 sizes are inside favicon.ico; the SVG covers
-     modern browsers at any size; the 96px PNG is the explicit fallback. -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<!-- Icons (sunset-orange B2 mark, cache-busted for returning visitors) -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="manifest" href="site.webmanifest?v=3">
 
 <!-- Canonical -->
 <link rel="canonical" href="https://www.wavecheck.surf/">
@@ -22,32 +20,29 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.wavecheck.surf/">
-<meta property="og:title" content="WaveCheck — Score Every Wave">
-<meta property="og:description" content="The surf forecast that knows you. Personalized scoring, log sessions, see what others rode, get notified when conditions hit.">
-<!-- TODO: swap this for a 1200×630 preview of the app (the comparison card or hero phone),
-     not the logo — it's what shows when the link is shared on WhatsApp / Instagram / X. -->
-<meta property="og:image" content="https://www.wavecheck.surf/og_preview.png?v=2">
+<meta property="og:title" content="WaveCheck | Score Every Wave">
+<meta property="og:description" content="Every hour scored 0–10 for your board and skill level across 2,600+ surf spots. Log sessions, track local conditions, and get alerted when your spot fires.">
+<meta property="og:image" content="https://www.wavecheck.surf/og_preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WaveCheck — Score Every Wave">
-<meta name="twitter:description" content="Personalized surf scores for your board and skill. Log sessions, get notified when conditions hit.">
-<meta name="twitter:image" content="https://www.wavecheck.surf/og_preview.png?v=2">
+<meta name="twitter:title" content="WaveCheck | Score Every Wave">
+<meta name="twitter:description" content="Personalized surf scores for your board and skill level. Log sessions and get notified when conditions hit.">
+<meta name="twitter:image" content="https://www.wavecheck.surf/og_preview.png?v=3">
 
-<title>WaveCheck — Personalized Surf Forecast App for Your Board &amp; Skill</title>
+<title>WaveCheck | Personalized Surf Forecast App for Your Board &amp; Skill</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- Preload the compressed WebP hero screenshot (the LCP element) so first paint is instant. -->
-<link rel="preload" as="image" href="home_web.webp" type="image/webp" fetchpriority="high">
+<!-- Preload the LCP hero screenshot and brand mark -->
+<link rel="preload" as="image" href="home_v23.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="app_icon_sm.webp" type="image/webp">
 
-<!-- Structured data: lets Google show the app name, price, and star rating
-     as a rich result. aggregateRating is the REAL App Store 5.0 average —
-     update ratingCount as it grows, and keep ratingValue honest. -->
+<!-- Structured data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,11 +51,11 @@
   "operatingSystem": "iOS, Android",
   "applicationCategory": "SportsApplication",
   "url": "https://www.wavecheck.surf/",
-  "description": "Personalized surf forecasts for 2,500+ spots, scored to your board and skill. Log sessions, see what others rode, and get notified when conditions hit.",
+  "description": "Personalized surf forecasts for 2,600+ spots, scored to your board and skill level. Log sessions, see what others rode, and get notified when conditions hit.",
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "EUR"
+    "priceCurrency": "USD"
   },
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -72,41 +67,35 @@
 
 <style>
 /*
- * ─── WaveCheck landing ───────────────────────────────────────────────────
- * Dark hero on top, then alternating dark/cream sections.
- * Tagline "Score every wave." with "wave" in orange (Shrikhand).
- *
- * Real features only — no overselling. App scores waves using:
- *   board type + skill level + forecast (wind/wave/tide vs spot needs)
- * Leaderboard ranks by sessions logged, at Country / Area / Spot scope.
- * Notifications send a single "spot hitting at time, conditions" alert.
- *
- * Social proof is REAL: 5.0 App Store rating + verbatim user reviews.
+ * WaveCheck landing
+ * Strict alternating dark / cream section rhythm with clean wave bookends
+ * and deterministic sticky nav color switching.
  */
 
 :root {
-  --ink:        #203645;
-  --ink-deep:   #182835;
-  --cream:      #FAF8EA;
-  --cream-soft: #F4F0DD;
-  --orange:     #E68B2F;
+  --ink:           #203645;
+  --ink-deep:      #182835;
+  --cream:         #FAF8EA;
+  --cream-soft:    #F2EEDB;
+  --orange:        #EC8E2F;
   --orange-bright: #FF9F3C;
-  --teal:       #0A8E7D;
-  --teal-bright: #1DB59E;
+  --orange-deep:   #C86D14;
+  --teal:          #0A8E7D;
+  --teal-bright:   #1DB59E;
 
   --on-dark:        #FAF8EA;
-  --on-dark-muted:  rgba(250, 248, 234, 0.65);
-  --on-dark-faint:  rgba(250, 248, 234, 0.18);
+  --on-dark-muted:  rgba(250, 248, 234, 0.70);
+  --on-dark-faint:  rgba(250, 248, 234, 0.14);
   --on-light:       #203645;
-  --on-light-muted: rgba(32, 54, 69, 0.65);
-  --on-light-faint: rgba(32, 54, 69, 0.15);
+  --on-light-muted: rgba(32, 54, 69, 0.68);
+  --on-light-faint: rgba(32, 54, 69, 0.14);
 
   --display: 'Shrikhand', cursive;
-  --body:    'Be Vietnam Pro', system-ui, sans-serif;
+  --body:    'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --mono:    'JetBrains Mono', ui-monospace, monospace;
 
-  --section-y: clamp(72px, 11vw, 140px);
-  --container: 1180px;
+  --section-y: clamp(72px, 10vw, 128px);
+  --container: 1160px;
   --gutter:    clamp(20px, 5vw, 48px);
 }
 
@@ -136,6 +125,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .section {
   padding: var(--section-y) 0;
   position: relative;
+  scroll-margin-top: 72px;
 }
 
 /* ── Type primitives ────────────────────────────────────────────────────── */
@@ -145,8 +135,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: -0.01em;
   margin: 0;
 }
-.display--l { font-size: clamp(40px, 7vw, 80px);  line-height: 0.98; }
-.display--m { font-size: clamp(32px, 5vw, 56px);  line-height: 1.02; }
+.display--l { font-size: clamp(38px, 6.2vw, 72px); line-height: 1.0; }
+.display--m { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.04; }
 
 .eyebrow {
   font-family: var(--mono);
@@ -156,43 +146,45 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   text-transform: uppercase;
   margin: 0 0 14px;
 }
-.eyebrow--orange  { color: var(--orange-bright); }
-.eyebrow--teal    { color: var(--teal); }
+.eyebrow--orange { color: var(--orange-bright); }
+.eyebrow--teal   { color: var(--teal); }
 
 .lede {
   font-family: var(--body);
-  font-size: clamp(17px, 1.8vw, 21px);
-  line-height: 1.5;
+  font-size: clamp(16.5px, 1.75vw, 20px);
+  line-height: 1.55;
   font-weight: 400;
   margin: 20px 0 0;
-  max-width: 56ch;
+  max-width: 54ch;
 }
 .lede--dark  { color: var(--on-dark-muted); }
 .lede--light { color: var(--on-light-muted); }
 
-/* ── Nav ────────────────────────────────────────────────────────────────── */
+/* ── Sticky Nav ─────────────────────────────────────────────────────────── */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(32, 54, 69, 0.78);
+  background: rgba(25, 44, 56, 0.86);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--on-dark-faint);
-  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+  color: var(--on-dark);
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 .nav.is-on-cream {
-  background: rgba(250, 248, 234, 0.85);
+  background: rgba(250, 248, 234, 0.90);
   border-bottom-color: var(--on-light-faint);
   color: var(--ink);
 }
 .nav__inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 14px var(--gutter);
+  padding: 13px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 .nav__brand {
   display: flex;
@@ -200,60 +192,73 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   gap: 10px;
   font-family: var(--display);
   font-size: 22px;
+  line-height: 1;
 }
-.nav__brand img { width: 28px; height: 28px; }
-.nav__cta {
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 14px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--ink);
-  transition: transform 180ms ease, background 180ms ease;
+.nav__brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
 }
-.nav__cta:hover { transform: translateY(-1px); background: var(--orange-bright); }
-.nav__right { display: flex; align-items: center; gap: 18px; }
+.nav.is-on-cream .nav__brand img {
+  box-shadow: 0 2px 8px rgba(32, 54, 69, 0.16);
+}
+.nav__right { display: flex; align-items: center; gap: 20px; }
 .nav__link {
   font-family: var(--body);
   font-weight: 600;
   font-size: 14px;
-  opacity: 0.85;
-  transition: opacity 180ms ease, color 180ms ease;
+  opacity: 0.86;
+  transition: opacity 160ms ease, color 160ms ease;
 }
 .nav__link:hover { opacity: 1; color: var(--orange-bright); }
-@media (max-width: 640px) { .nav__link--desktop { display: none; } }
-@media (max-width: 420px) { .nav__link { display: none; } }   /* no room beside Download; the footer links stay */
+.nav.is-on-cream .nav__link:hover { color: var(--teal); }
+.nav__cta {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #182835;
+  transition: transform 160ms ease, background 160ms ease;
+  white-space: nowrap;
+}
+.nav__cta:hover { transform: translateY(-1px); background: var(--orange-bright); }
+@media (max-width: 740px) { .nav__link--desktop { display: none; } }
+@media (max-width: 520px) { .nav__link { display: none; } }
 
-/* ── Hero (DARK) ─────────────────────────────────────────────────────────── */
-.hero {
-  background: var(--ink);
+/* ── Unified Hero + Value Props Band (DARK -> smooth cream wave) ────────── */
+.hero-band {
+  background:
+    radial-gradient(ellipse 70% 52% at 78% 22%, rgba(10, 142, 125, 0.17), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 15% 18%, rgba(236, 142, 47, 0.08), transparent 60%),
+    linear-gradient(180deg, #192C38 0%, #203645 45%, #203645 100%);
   color: var(--on-dark);
-  /* Small top padding so the headline, store buttons and the whole phone are in
-     view on open (the copy is centred against the 737px-tall phone). */
-  padding: clamp(24px, 3.5vw, 48px) 0 clamp(80px, 11vw, 150px);
   position: relative;
   overflow: hidden;
 }
-.hero__waves {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 70px;
-  pointer-events: none;
-  opacity: 0.6;
+
+.hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(44px, 6vw, 72px);
+  position: relative;
 }
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(40px, 6vw, 80px);
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(36px, 5.5vw, 72px);
   align-items: center;
   position: relative;
   z-index: 2;
 }
-@media (max-width: 820px) {
-  .hero__grid { grid-template-columns: 1fr; gap: 56px; }
+.hero__grid > *,
+.scoring__grid > *,
+.alerts__grid > *,
+.sessions__grid > *,
+.partners__grid > * { min-width: 0; }
+@media (max-width: 860px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 48px; }
 }
 
 .hero__tag {
@@ -262,22 +267,22 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--orange-bright);
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 .hero__tag::before {
   content: '';
-  width: 24px;
-  height: 1px;
+  width: 22px;
+  height: 1.5px;
   background: var(--orange-bright);
 }
 
 .hero__headline {
   font-family: var(--display);
-  font-size: clamp(44px, 9vw, 108px);
-  line-height: 0.92;
+  font-size: clamp(46px, 8.2vw, 96px);
+  line-height: 0.93;
   letter-spacing: -0.01em;
   margin: 0;
   color: var(--on-dark);
@@ -294,21 +299,21 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   right: -4px;
   bottom: -4px;
   height: 8px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M0,4 Q12.5,0 25,4 T50,4 T75,4 T100,4' fill='none' stroke='%23E68B2F' stroke-width='2' opacity='0.55'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M0,4 Q12.5,0 25,4 T50,4 T75,4 T100,4' fill='none' stroke='%23EC8E2F' stroke-width='2.2' opacity='0.6'/></svg>");
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
 
 .hero__sub {
-  margin-top: 28px;
-  font-size: clamp(17px, 1.9vw, 21px);
-  line-height: 1.5;
+  margin: 24px 0 0;
+  font-size: clamp(16.5px, 1.8vw, 20px);
+  line-height: 1.52;
   color: var(--on-dark-muted);
   max-width: 46ch;
 }
 
 .cta-row {
-  margin-top: 38px;
+  margin-top: 32px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -317,94 +322,162 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 22px;
+  padding: 13px 21px;
   border-radius: 14px;
-  background: var(--on-dark);
-  color: var(--ink);
+  background: var(--cream);
+  color: #182835;
   font-family: var(--body);
   font-weight: 500;
   font-size: 15px;
   line-height: 1.1;
-  transition: transform 180ms ease;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
-.cta-store:hover { transform: translateY(-2px); }
+.cta-store:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.55);
+}
 .cta-store__icon { width: 22px; height: 22px; flex-shrink: 0; }
 .cta-store__label { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
-.cta-store__small { font-size: 10px; opacity: 0.7; letter-spacing: 0.04em; }
-.cta-store__big { font-size: 16px; font-weight: 600; }
+.cta-store__small { font-size: 10px; opacity: 0.72; letter-spacing: 0.04em; }
+.cta-store__big { font-size: 16px; font-weight: 700; }
 
-/* Rating line under the CTAs — real 5.0 App Store average. */
-.hero__rating {
+/* Unified compact trust bar */
+.hero__trust {
   margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  color: var(--on-dark-muted);
+}
+@media (max-width: 480px) {
+  .hero__trust-sep--hide-sm { display: none; }
+}
+.hero__rating {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--body);
-  font-size: 14px;
-  color: var(--on-dark-muted);
+  gap: 8px;
 }
 .hero__rating-stars {
   display: inline-flex;
   gap: 2px;
 }
-.hero__rating-stars svg { width: 15px; height: 15px; fill: var(--orange-bright); display: block; }
+.hero__rating-stars svg { width: 14px; height: 14px; fill: var(--orange-bright); display: block; }
 .hero__rating strong { color: var(--on-dark); font-weight: 700; }
-
-.hero__meta {
-  margin-top: 26px;
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
+.hero__trust-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  opacity: 0.75;
+}
+.hero__trust-stat {
   font-family: var(--mono);
   font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--on-dark-muted);
-  letter-spacing: 0.06em;
-}
-.hero__meta span { display: inline-flex; align-items: center; gap: 8px; }
-.hero__meta span::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--teal-bright);
-  border-radius: 50%;
 }
 
+/* Grouped web forecast + daily picks row */
+.hero__web-box {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--on-dark-faint);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 490px;
+}
+.hero__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange-bright);
+  width: fit-content;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.hero__explore:hover { opacity: 0.9; transform: translateX(2px); }
+.hero__boards {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--on-dark-muted);
+}
+.hero__board-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 142, 125, 0.22);
+  border: 1px solid rgba(121, 203, 211, 0.30);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.hero__board-chip:hover {
+  background: rgba(10, 142, 125, 0.38);
+  border-color: #79CBD3;
+  transform: translateY(-1px);
+}
+
+/* ── Phone Frame + Interactive Hero Switcher ────────────────────────────── */
 .hero__device {
   justify-self: center;
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 326px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.hero__device::before {
+  content: '';
+  position: absolute;
+  inset: 8% -14% 12% -14%;
+  background: radial-gradient(circle at 50% 45%, rgba(29, 181, 158, 0.22), rgba(236, 142, 47, 0.08) 55%, transparent 75%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
 }
 .phone {
   position: relative;
+  z-index: 1;
   width: 100%;
-  aspect-ratio: 9 / 19.5;
-  background: #0E1B23;
+  aspect-ratio: 470 / 1024;
+  background: #0D1921;
   border-radius: 44px;
   padding: 9px;
+  border: 1px solid rgba(250, 248, 234, 0.14);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 40px 80px -20px rgba(0, 0, 0, 0.55),
-    0 16px 32px -8px rgba(0, 0, 0, 0.35);
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 36px 72px -18px rgba(0, 0, 0, 0.62),
+    0 14px 28px -8px rgba(0, 0, 0, 0.42);
 }
-.phone--light { background: var(--ink); }
-.phone::before {
+.phone--with-notch::before {
   content: '';
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: 92px;
-  height: 26px;
-  background: #0E1B23;
+  width: 88px;
+  height: 24px;
+  background: #0D1921;
   border-radius: 14px;
   z-index: 3;
 }
-.phone--light::before { background: var(--ink); }
 .phone__screen {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 34px;
+  border-radius: 35px;
   overflow: hidden;
   background: var(--ink-deep);
 }
@@ -415,52 +488,77 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 800ms ease;
+  transition: opacity 550ms ease;
 }
 .phone__screen img.is-active { opacity: 1; }
 
-/* ── Value props row (DARK, sits BELOW hero with proper top padding) ──── */
+.phone-tabs {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(24, 40, 53, 0.72);
+  border: 1px solid var(--on-dark-faint);
+}
+.phone-tab {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--on-dark-muted);
+  transition: background 180ms ease, color 180ms ease;
+}
+.phone-tab:hover { color: var(--on-dark); }
+.phone-tab.is-active {
+  background: var(--orange);
+  color: #182835;
+  font-weight: 600;
+}
+
+/* ── Value props row (seamless inside dark .hero-band) ──────────────────── */
 .props {
-  background: var(--ink);
-  color: var(--on-dark);
-  /* Push the cards down off the hero edge — was kissing the hero waves */
-  padding: clamp(40px, 6vw, 80px) 0 var(--section-y);
+  padding: 12px 0 clamp(88px, 10vw, 128px);
+  position: relative;
+  z-index: 2;
 }
 .props__row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 18px;
 }
-@media (max-width: 900px) { .props__row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 920px) { .props__row { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 540px) { .props__row { grid-template-columns: 1fr; } }
 
 .prop {
-  background: rgba(250, 248, 234, 0.04);
+  background: rgba(250, 248, 234, 0.045);
   border: 1px solid var(--on-dark-faint);
   border-radius: 18px;
-  padding: 28px 24px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: background 220ms ease, transform 220ms ease, border-color 220ms ease;
+  gap: 10px;
+  transition: background 200ms ease, transform 200ms ease, border-color 200ms ease;
   text-decoration: none;
   color: inherit;
-  cursor: pointer;
 }
 .prop:hover {
-  background: rgba(250, 248, 234, 0.07);
-  border-color: var(--orange);
+  background: rgba(250, 248, 234, 0.08);
+  border-color: rgba(236, 142, 47, 0.7);
   transform: translateY(-3px);
 }
 .prop__icon {
-  width: 32px; height: 32px;
+  width: 30px; height: 30px;
   display: grid; place-items: center;
   color: var(--orange-bright);
 }
-.prop__icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.prop__icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.7; }
 .prop__title {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: 21px;
   color: var(--on-dark);
   margin: 0;
   letter-spacing: -0.01em;
@@ -472,6 +570,19 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   margin: 0;
 }
 
+/* Clean seamless wave divider: fills bottom with solid --cream */
+.wave-divider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: clamp(36px, 5vw, 68px);
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
 /* ── Section: Personalized scoring (CREAM) ─────────────────────────────── */
 .scoring {
   background: var(--cream);
@@ -480,17 +591,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .scoring__grid {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  gap: clamp(40px, 6vw, 80px);
+  gap: clamp(40px, 6vw, 76px);
   align-items: center;
 }
-@media (max-width: 820px) { .scoring__grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .scoring__grid { grid-template-columns: 1fr; } }
 
-/* Shared forecast line above the two compare cards — makes explicit that
-   the SAME raw conditions produce both ratings. */
 .compare-source {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--on-light-muted);
   margin: 0 0 12px;
@@ -503,32 +612,17 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   width: 18px; height: 1px; background: var(--on-light-muted);
 }
 
-.compare {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.compare-card {
-  background: #fff;
-  border: 1px solid var(--on-light-faint);
-  border-radius: 16px;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.compare-card--them { opacity: 0.85; }
 .compare-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin: 0 0 16px;
 }
 .compare-pill {
   font-family: var(--body);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--on-light-faint);
   background: #fff;
@@ -544,45 +638,42 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   color: var(--cream);
   border-color: var(--ink);
 }
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 480px) { .compare { grid-template-columns: 1fr; } }
+.compare-card {
+  background: #fff;
+  border: 1px solid var(--on-light-faint);
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.compare-card--them { opacity: 0.86; }
 .compare-card--you {
   border: 2px solid var(--teal);
-  background: linear-gradient(180deg, #fff 0%, #E6F4F1 100%);
-  box-shadow: 0 12px 28px -14px rgba(10, 142, 125, 0.4);
+  background: linear-gradient(180deg, #fff 0%, #E7F5F2 100%);
+  box-shadow: 0 14px 30px -16px rgba(10, 142, 125, 0.42);
   transition: border-color 200ms ease, background 200ms ease;
 }
 .compare-card--you[data-band="fair"] {
   border-color: var(--orange);
   background: linear-gradient(180deg, #fff 0%, #FDF2E6 100%);
+  box-shadow: 0 14px 30px -16px rgba(236, 142, 47, 0.35);
 }
 .compare-card--you[data-band="poor"] {
-  border-color: #E05545;
+  border-color: #DC4E41;
   background: linear-gradient(180deg, #fff 0%, #FCECEB 100%);
+  box-shadow: 0 14px 30px -16px rgba(220, 78, 65, 0.32);
 }
-.compare-card--you[data-band="fair"] .compare-card__score { color: var(--orange); }
-.compare-card--you[data-band="poor"] .compare-card__score { color: #E05545; }
-.scoring__safety {
-  margin: 18px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--on-light-muted);
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(10, 142, 125, 0.08);
-  border: 1px solid rgba(10, 142, 125, 0.22);
-  max-width: 52ch;
-}
-.scoring__safety strong { color: var(--ink); }
-.hero__explore {
-  margin-top: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--orange-bright);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-.hero__explore:hover { opacity: 0.88; transform: translateX(2px); }
+.compare-card--you[data-band="fair"] .compare-card__score { color: var(--orange-deep); }
+.compare-card--you[data-band="poor"] .compare-card__score { color: #DC4E41; }
+
 .compare-card__source {
   font-family: var(--mono);
   font-size: 10px;
@@ -593,7 +684,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 .compare-card__score {
   font-family: var(--display);
-  font-size: clamp(40px, 6vw, 60px);
+  font-size: clamp(40px, 5.5vw, 58px);
   line-height: 1;
   margin: 4px 0 0;
 }
@@ -601,13 +692,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .compare-card--you .compare-card__score { color: var(--teal); }
 .compare-card__verdict {
   font-family: var(--body);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--on-light-muted);
-  line-height: 1.4;
+  line-height: 1.45;
   margin: 0;
 }
 .compare-card__divider {
-  margin-top: 8px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px dashed var(--on-light-faint);
   font-family: var(--mono);
@@ -615,26 +706,124 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   color: var(--on-light-muted);
   letter-spacing: 0.04em;
 }
+.scoring__safety {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-light-muted);
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(10, 142, 125, 0.08);
+  border: 1px solid rgba(10, 142, 125, 0.22);
+  max-width: 52ch;
+}
+.scoring__safety strong { color: var(--ink); }
+
+/* ── Section: Alerts (DARK) ────────────────────────────────────────────── */
+.alerts {
+  background:
+    radial-gradient(ellipse 55% 50% at 76% 50%, rgba(10, 142, 125, 0.12), transparent 68%),
+    var(--ink-deep);
+  color: var(--on-dark);
+}
+.alerts__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(40px, 6vw, 76px);
+  align-items: center;
+}
+@media (max-width: 860px) { .alerts__grid { grid-template-columns: 1fr; } }
+
+.ios-notif {
+  margin-top: 32px;
+  max-width: 396px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  padding: 13px 15px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: center;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 48px -18px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.ios-notif__app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--orange);
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(32, 54, 69, 0.18);
+}
+.ios-notif__app-icon img { width: 100%; height: 100%; object-fit: cover; }
+.ios-notif__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin: 0 0 2px;
+  color: var(--on-light-muted);
+}
+.ios-notif__app-name {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--on-light-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ios-notif__time {
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--on-light-muted);
+}
+.ios-notif__title {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--on-light);
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+.ios-notif__body {
+  font-family: var(--body);
+  font-size: 13.5px;
+  color: var(--on-light-muted);
+  margin: 0;
+  line-height: 1.35;
+}
+.alerts__device {
+  justify-self: center;
+  width: min(100%, 306px);
+}
 
 /* ── Section: Sessions (CREAM) ─────────────────────────────────────────── */
 .sessions {
   background: var(--cream);
   color: var(--on-light);
-  padding: var(--section-y) 0;
 }
 .sessions__grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(40px, 6vw, 80px);
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(40px, 6vw, 76px);
   align-items: center;
 }
-@media (max-width: 820px) { .sessions__grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .sessions__grid { grid-template-columns: 1fr; } }
 
+.session-list-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-light-muted);
+  margin: 0 0 12px;
+}
 .session-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 20px;
 }
 .session-row {
   background: #fff;
@@ -644,9 +833,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   display: flex;
   flex-direction: column;
   gap: 11px;
-  box-shadow: 0 6px 20px -14px rgba(32, 54, 69, 0.25);
+  box-shadow: 0 8px 22px -16px rgba(32, 54, 69, 0.24);
 }
-/* First row: anonymized identity (left) + stars (right) */
 .session-row__head {
   display: flex;
   align-items: center;
@@ -655,7 +843,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 .session-row__identity {
   font-family: var(--body);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   margin: 0;
   color: var(--on-light);
@@ -665,14 +853,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   gap: 3px;
   flex-shrink: 0;
 }
-.session-row__stars svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-.session-row__star { fill: var(--orange-bright); }
+.session-row__stars svg { width: 15px; height: 15px; display: block; }
+.session-row__star { fill: var(--orange); }
 .session-row__star--empty { fill: var(--on-light-faint); }
-/* Second row: visual forecast conditions captured for that session */
 .session-row__forecast {
   display: flex;
   flex-wrap: wrap;
@@ -690,7 +873,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: 0.02em;
   background: rgba(32, 54, 69, 0.055);
   color: var(--ink);
-  border: 1px solid rgba(32, 54, 69, 0.08);
+  border: 1px solid rgba(32, 54, 69, 0.09);
 }
 .cond-pill svg {
   width: 13px;
@@ -701,14 +884,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
   flex-shrink: 0;
-  opacity: 0.75;
+  opacity: 0.78;
 }
 .cond-pill--clean {
   background: rgba(10, 142, 125, 0.09);
-  border-color: rgba(10, 142, 125, 0.22);
+  border-color: rgba(10, 142, 125, 0.24);
   color: var(--teal);
 }
-/* Third row: small monospace metadata (waves, duration, time ago) */
 .session-row__meta {
   font-family: var(--mono);
   font-size: 11px;
@@ -721,208 +903,37 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   flex-wrap: wrap;
   gap: 14px;
 }
-.session-row__meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-/* ── Section: Notifications (DARK) ─────────────────────────────────────── */
-.alerts {
-  background: var(--ink-deep);
-  color: var(--on-dark);
-}
-.alerts__grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(40px, 6vw, 80px);
-  align-items: center;
-}
-@media (max-width: 820px) { .alerts__grid { grid-template-columns: 1fr; } }
-
-/* Realistic iOS-style notification mockup */
-.ios-notif {
-  margin-top: 36px;
-  max-width: 380px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 18px;
-  padding: 12px 14px;
-  display: grid;
-  grid-template-columns: 38px 1fr;
-  gap: 12px;
-  align-items: flex-start;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 18px 38px -16px rgba(32, 54, 69, 0.3);
-  border: 1px solid var(--on-light-faint);
-}
-.ios-notif__app-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  background: var(--ink);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.ios-notif__app-icon img { width: 100%; height: 100%; object-fit: cover; }
-.ios-notif__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 12px;
-  margin: 0 0 1px;
-  color: var(--on-light-muted);
-}
-.ios-notif__app-name {
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: -0.01em;
-  color: var(--on-light);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.ios-notif__time {
-  font-family: var(--body);
-  font-size: 12px;
-  color: var(--on-light-muted);
-}
-.ios-notif__title {
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 14.5px;
-  color: var(--on-light);
-  margin: 1px 0 2px;
-}
-.ios-notif__body {
-  font-family: var(--body);
-  font-size: 14px;
-  color: var(--on-light);
-  margin: 0;
-  line-height: 1.35;
-}
-
-/* ── Section: Leaderboards (DARK) ──────────────────────────────────────── */
-.leader {
-  background: var(--ink);
-  color: var(--on-dark);
-}
-.leader__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 80px);
-  align-items: center;
-}
-@media (max-width: 820px) { .leader__grid { grid-template-columns: 1fr; } }
-
-/* Scope chips above the board — mirror the app's Country / Area / Spot
-   segmented control so the mockup matches what users actually get. */
-.leader-scope {
-  display: inline-flex;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-.leader-scope__chip {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(250, 248, 234, 0.05);
-  border: 1px solid var(--on-dark-faint);
-  color: var(--on-dark-muted);
-}
-.leader-scope__chip--active {
-  background: var(--on-dark);
-  color: var(--ink);
-  border-color: var(--on-dark);
-  font-weight: 500;
-}
-
-.leaderboard {
-  background: rgba(250, 248, 234, 0.04);
-  border: 1px solid var(--on-dark-faint);
-  border-radius: 18px;
-  padding: 8px;
-  max-width: 460px;
-}
-.leader-row {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  align-items: center;
-}
-.leader-row + .leader-row { border-top: 1px solid var(--on-dark-faint); border-radius: 0; }
-/* Medal disc for the top three — matches the app's gold / silver / bronze
-   rank discs. */
-.leader-row__rank {
-  width: 28px; height: 28px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--on-dark-muted);
-}
-.leader-row--gold   .leader-row__rank { background: var(--orange); color: #fff; }
-.leader-row--silver .leader-row__rank { background: #B8C2CC; color: #fff; }
-.leader-row--bronze .leader-row__rank { background: #CD8B5A; color: #fff; }
-.leader-row__name {
-  font-family: var(--body);
-  font-weight: 600;
-  font-size: 15px;
-  margin: 0;
-}
-.leader-row--me { background: rgba(250, 248, 234, 0.07); }
-.leader-row__count {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-}
-.leader-row__count b {
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--on-dark);
-}
-.leader-row__count span {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--on-dark-muted);
-}
-
-/* ── Section: 2,500+ spots (DARK) ──────────────────────────────────────── */
+/* ── Section: 2,600+ spots (DARK) ──────────────────────────────────────── */
 .spots {
-  background: var(--ink);
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 32%, rgba(236, 142, 47, 0.11), transparent 68%),
+    var(--ink);
   color: var(--on-dark);
   text-align: center;
 }
 .spots__big {
   font-family: var(--display);
-  font-size: clamp(80px, 16vw, 200px);
+  font-size: clamp(72px, 14vw, 176px);
   color: var(--orange);
-  line-height: 0.9;
+  line-height: 0.92;
   margin: 0;
   letter-spacing: -0.02em;
 }
 .spots__lede {
   font-family: var(--body);
-  font-size: clamp(17px, 2vw, 22px);
+  font-size: clamp(16.5px, 1.9vw, 21px);
   color: var(--on-dark-muted);
   max-width: 50ch;
   margin: 20px auto 0;
 }
 .spots__chips {
-  margin-top: 40px;
+  margin: 36px auto 0;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
+  gap: 9px;
+  max-width: 740px;
 }
 .spot-chip {
   font-family: var(--mono);
@@ -931,25 +942,43 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: 0.04em;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(250, 248, 234, 0.05);
+  background: rgba(250, 248, 234, 0.06);
   border: 1px solid var(--on-dark-faint);
   color: var(--on-dark);
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 .spot-chip:hover {
   border-color: var(--orange-bright);
-  background: rgba(250, 248, 234, 0.12);
+  background: rgba(250, 248, 234, 0.13);
   transform: translateY(-1px);
 }
 .spot-chip--featured {
   background: var(--orange);
-  color: var(--ink);
+  color: #182835;
   border-color: var(--orange);
+  font-weight: 600;
 }
 .spot-chip--featured:hover {
   background: var(--orange-bright);
   border-color: var(--orange-bright);
-  color: var(--ink);
+  color: #182835;
+}
+.spots__boards-label {
+  margin: 38px 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #79CBD3;
+}
+.spot-chip--board {
+  background: rgba(10, 142, 125, 0.20);
+  border-color: rgba(121, 203, 211, 0.34);
+  color: var(--cream);
+}
+.spot-chip--board:hover {
+  background: rgba(10, 142, 125, 0.36);
+  border-color: #79CBD3;
 }
 
 /* ── Section: Reviews (CREAM) ──────────────────────────────────────────── */
@@ -959,7 +988,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   text-align: center;
 }
 .reviews__rating {
-  margin: 18px auto 0;
+  margin: 14px auto 0;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -967,8 +996,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 .reviews__score {
   font-family: var(--display);
-  font-size: clamp(56px, 9vw, 84px);
-  line-height: 0.9;
+  font-size: clamp(54px, 8.5vw, 80px);
+  line-height: 0.92;
   color: var(--on-light);
   margin: 0;
 }
@@ -983,10 +1012,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   margin: 0;
 }
 .reviews__grid {
-  margin-top: 48px;
+  margin-top: 44px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
   text-align: left;
 }
 @media (max-width: 720px) { .reviews__grid { grid-template-columns: 1fr; } }
@@ -998,13 +1027,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   display: flex;
   flex-direction: column;
   gap: 14px;
+  box-shadow: 0 8px 22px -16px rgba(32, 54, 69, 0.2);
 }
 .review-card__stars { display: inline-flex; gap: 3px; }
-.review-card__stars svg { width: 16px; height: 16px; fill: var(--orange); display: block; }
+.review-card__stars svg { width: 15px; height: 15px; fill: var(--orange); display: block; }
 .review-card__quote {
   font-family: var(--body);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--on-light);
   margin: 0;
 }
@@ -1014,89 +1044,16 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--on-light-muted);
-  margin: 0;
-  padding-top: 4px;
+  margin: auto 0 0;
+  padding-top: 10px;
   border-top: 1px dashed var(--on-light-faint);
 }
 
-/* ── Outro + final CTA (DARK) ──────────────────────────────────────────── */
-.outro {
-  background: var(--ink);
-  color: var(--on-dark);
-  text-align: center;
-  padding: var(--section-y) var(--gutter);
-}
-.outro__headline {
-  font-family: var(--display);
-  font-size: clamp(44px, 7.5vw, 88px);
-  line-height: 0.96;
-  color: var(--on-dark);
-  margin: 0;
-}
-.outro__headline em {
-  font-style: normal;
-  color: var(--orange);
-  position: relative;
-  display: inline-block;
-}
-.outro__headline em::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: -4px;
-  bottom: -4px;
-  height: 8px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M0,4 Q12.5,0 25,4 T50,4 T75,4 T100,4' fill='none' stroke='%23E68B2F' stroke-width='2' opacity='0.55'/></svg>");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.outro__lede {
-  font-family: var(--body);
-  font-size: clamp(16px, 1.8vw, 19px);
-  color: var(--on-dark-muted);
-  max-width: 50ch;
-  margin: 24px auto 0;
-}
-.outro .cta-row { justify-content: center; margin-top: 36px; }
-
-/* ── Desktop QR card in #download ──────────────────────────────────────── */
-.download-qr {
-  margin: 28px auto 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 20px 12px 12px;
-  border-radius: 16px;
-  background: var(--cream);
-  color: var(--ink);
-  text-align: left;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-}
-.download-qr img {
-  width: 84px;
-  height: 84px;
-  border-radius: 10px;
-  display: block;
-}
-.download-qr__title {
-  font-family: var(--body);
-  font-weight: 700;
-  font-size: 15px;
-  margin: 0;
-  color: var(--ink);
-}
-.download-qr__sub {
-  font-family: var(--body);
-  font-size: 13px;
-  color: var(--on-light-muted);
-  margin: 3px 0 0;
-  max-width: 22ch;
-}
-@media (max-width: 768px) { .download-qr { display: none; } }
-
 /* ── Section: For Surf Houses & Schools (DARK) ─────────────────────────── */
 .partners {
-  background: var(--ink-deep);
+  background:
+    radial-gradient(ellipse 52% 48% at 80% 45%, rgba(10, 142, 125, 0.13), transparent 68%),
+    var(--ink-deep);
   color: var(--on-dark);
 }
 .partners__grid {
@@ -1119,7 +1076,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   align-items: flex-start;
   gap: 10px;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--on-dark-muted);
 }
 .partners__points li strong { color: var(--on-dark); }
@@ -1127,7 +1084,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--teal-bright);
   margin-top: 7px;
   flex-shrink: 0;
 }
@@ -1144,7 +1101,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   padding: 12px 20px;
   border-radius: 999px;
   background: var(--orange);
-  color: var(--ink);
+  color: #182835;
   transition: transform 160ms ease, background 160ms ease;
 }
 .btn-partner-primary:hover { transform: translateY(-1px); background: var(--orange-bright); }
@@ -1162,11 +1119,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   border-color: var(--on-dark);
   background: rgba(250, 248, 234, 0.08);
 }
+
 .partner-preview {
-  background: rgba(250, 248, 234, 0.05);
+  background: rgba(250, 248, 234, 0.045);
   border: 1px solid var(--on-dark-faint);
   border-radius: 20px;
-  padding: 20px;
+  padding: 22px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45);
 }
 .partner-preview__top {
   display: flex;
@@ -1197,8 +1156,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   text-transform: uppercase;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(10, 142, 125, 0.25);
-  color: #79CBD3;
+  background: rgba(10, 142, 125, 0.28);
+  color: #88D9E0;
   white-space: nowrap;
 }
 .partner-preview__rows {
@@ -1214,7 +1173,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   gap: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(250, 248, 234, 0.04);
+  background: rgba(250, 248, 234, 0.045);
   border: 1px solid rgba(250, 248, 234, 0.08);
 }
 .partner-preview__level {
@@ -1260,41 +1219,20 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   gap: 8px;
 }
 
-/* ── Daily picks chips inside #spots ───────────────────────────────────── */
-.spots__boards-label {
-  margin: 36px 0 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #79CBD3;
-}
-.spot-chip--board {
-  background: rgba(10, 142, 125, 0.18);
-  border-color: rgba(121, 203, 211, 0.35);
-  color: var(--cream);
-}
-.spot-chip--board:hover {
-  background: rgba(10, 142, 125, 0.35);
-  border-color: #79CBD3;
-}
-
 /* ── Section: Simple Pricing (CREAM) ───────────────────────────────────── */
 .pricing {
   background: var(--cream);
   color: var(--on-light);
-  padding-top: 0;
+  padding-bottom: clamp(104px, 12vw, 152px);
 }
 .pricing__head {
   text-align: center;
-  max-width: 54ch;
+  max-width: 56ch;
   margin: 0 auto;
-  padding-top: 56px;
-  border-top: 1px solid var(--on-light-faint);
 }
 .pricing__grid {
-  margin: 36px auto 0;
-  max-width: 820px;
+  margin: 40px auto 0;
+  max-width: 840px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
@@ -1304,28 +1242,30 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   background: #fff;
   border: 1px solid var(--on-light-faint);
   border-radius: 20px;
-  padding: 28px 26px;
+  padding: 30px 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  box-shadow: 0 10px 26px -18px rgba(32, 54, 69, 0.22);
 }
 .plan-card--pro {
   background: var(--ink);
   color: var(--on-dark);
   border-color: var(--ink);
+  box-shadow: 0 20px 44px -20px rgba(24, 40, 53, 0.52);
 }
 .plan-card__tag {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--teal);
   margin: 0;
 }
-.plan-card--pro .plan-card__tag { color: var(--orange); }
+.plan-card--pro .plan-card__tag { color: var(--orange-bright); }
 .plan-card__price {
   font-family: var(--display);
-  font-size: 36px;
+  font-size: 38px;
   line-height: 1;
   margin: 0;
 }
@@ -1338,19 +1278,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .plan-card__list {
   list-style: none;
   padding: 0;
-  margin: 4px 0 0;
+  margin: 4px 0 10px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 14px;
-  line-height: 1.4;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+.plan-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 .plan-card__list li::before {
-  content: '✓ ';
+  content: '✓';
   color: var(--teal);
   font-weight: 700;
+  flex-shrink: 0;
 }
-.plan-card--pro .plan-card__list li::before { color: var(--orange); }
+.plan-card--pro .plan-card__list li::before { color: var(--orange-bright); }
 .plan-card__cta {
   margin-top: auto;
   padding: 13px 18px;
@@ -1358,7 +1304,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   text-align: center;
   font-family: var(--body);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 14.5px;
   background: var(--ink);
   color: var(--cream);
   transition: transform 160ms ease, opacity 160ms ease;
@@ -1366,41 +1312,90 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .plan-card__cta:hover { transform: translateY(-1px); opacity: 0.92; }
 .plan-card__cta--pro {
   background: var(--orange);
-  color: var(--ink);
+  color: #182835;
 }
 .plan-card__cta--pro:hover { background: var(--orange-bright); opacity: 1; }
 
-/* ── Hero quick daily-board links ──────────────────────────────────────── */
-.hero__boards {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--on-dark-muted);
+/* ── Outro + final CTA (DARK) ──────────────────────────────────────────── */
+.outro {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 40%, rgba(10, 142, 125, 0.14), transparent 70%),
+    var(--ink);
+  color: var(--on-dark);
+  text-align: center;
+  padding: var(--section-y) var(--gutter);
+  scroll-margin-top: 72px;
 }
-.hero__board-chip {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(10, 142, 125, 0.2);
-  border: 1px solid rgba(121, 203, 211, 0.3);
-  color: var(--cream);
+.outro__headline {
+  font-family: var(--display);
+  font-size: clamp(44px, 7.2vw, 84px);
+  line-height: 0.96;
+  color: var(--on-dark);
+  margin: 0;
+}
+.outro__headline em {
+  font-style: normal;
+  color: var(--orange);
+  position: relative;
+  display: inline-block;
+}
+.outro__headline em::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -4px;
+  bottom: -4px;
+  height: 8px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M0,4 Q12.5,0 25,4 T50,4 T75,4 T100,4' fill='none' stroke='%23EC8E2F' stroke-width='2.2' opacity='0.6'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.outro__lede {
   font-family: var(--body);
-  font-size: 12px;
-  font-weight: 600;
-  transition: background 150ms ease, border-color 150ms ease;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--on-dark-muted);
+  max-width: 48ch;
+  margin: 22px auto 0;
 }
-.hero__board-chip:hover {
-  background: rgba(10, 142, 125, 0.36);
-  border-color: #79CBD3;
+.outro .cta-row { justify-content: center; margin-top: 34px; }
+
+/* Desktop QR card */
+.download-qr {
+  margin: 30px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.30);
 }
+.download-qr img {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  display: block;
+}
+.download-qr__title {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0;
+  color: var(--ink);
+}
+.download-qr__sub {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--on-light-muted);
+  margin: 3px 0 0;
+  max-width: 22ch;
+}
+@media (max-width: 768px) { .download-qr { display: none; } }
 
 /* ── Sticky mobile download bar ────────────────────────────────────────── */
-.mobile-bar {
-  display: none;
-}
+.mobile-bar { display: none; }
 @media (max-width: 768px) {
   .mobile-bar {
     position: fixed;
@@ -1414,11 +1409,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     gap: 12px;
     padding: 10px 12px;
     border-radius: 16px;
-    background: rgba(24, 40, 53, 0.95);
+    background: rgba(24, 40, 53, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(250, 248, 234, 0.14);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(250, 248, 234, 0.16);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
     transform: translateY(140%);
     opacity: 0;
     pointer-events: none;
@@ -1436,8 +1431,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     min-width: 0;
   }
   .mobile-bar__brand img {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 9px;
     flex-shrink: 0;
   }
@@ -1461,7 +1456,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     padding: 10px 16px;
     border-radius: 999px;
     background: var(--orange);
-    color: var(--ink);
+    color: #182835;
     font-weight: 700;
     font-size: 13px;
   }
@@ -1469,12 +1464,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 
 /* ── Footer (DARK) ─────────────────────────────────────────────────────── */
 .footer {
-  padding: 36px var(--gutter) 44px;
+  padding: 40px var(--gutter) 48px;
   background: var(--ink-deep);
   color: var(--on-dark-muted);
   font-family: var(--body);
   font-size: 13px;
   border-top: 1px solid var(--on-dark-faint);
+}
+@media (max-width: 768px) {
+  .footer { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
 .footer__inner {
   max-width: var(--container);
@@ -1490,26 +1488,26 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  padding-bottom: 14px;
+  gap: 8px 16px;
+  padding-bottom: 16px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--on-dark-faint);
 }
-.footer__forecasts strong { color: var(--cream, #FAF8EA); font-weight: 600; }
-.footer__forecasts a:hover { color: var(--orange-bright); }
+.footer__forecasts strong { color: var(--cream); font-weight: 600; }
+.footer__forecasts a:hover,
 .footer__links a:hover { color: var(--orange-bright); }
 .footer__credit {
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgba(250, 248, 234, 0.45);
+  color: rgba(250, 248, 234, 0.48);
 }
 
 /* ── Scroll reveal ──────────────────────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms ease, transform 700ms ease;
+  transform: translateY(20px);
+  transition: opacity 650ms ease, transform 650ms ease;
 }
 .reveal.is-visible {
   opacity: 1;
@@ -1528,12 +1526,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 <nav class="nav" id="nav">
   <div class="nav__inner">
     <a href="#" class="nav__brand">
-      <img src="splash_logo_sm.webp" alt="WaveCheck" width="28" height="28">
+      <img src="app_icon_sm.webp" alt="WaveCheck" width="30" height="30">
       WaveCheck
     </a>
     <div class="nav__right">
       <a href="/surf-forecast" class="nav__link">Surf forecasts</a>
       <a href="#partners" class="nav__link nav__link--desktop">For Surf Houses</a>
+      <a href="#pricing" class="nav__link nav__link--desktop">Pricing</a>
       <a href="#download" class="nav__cta" id="navCta"
          data-ios="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=nav-landing&amp;mt=8"
          data-android="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dnav%26utm_campaign%3Dlanding">Download</a>
@@ -1541,133 +1540,144 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </nav>
 
-<!-- ─── HERO (DARK) ──────────────────────────────────────────────────── -->
-<section class="hero" id="hero">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <p class="hero__tag">Surf forecasts that know you</p>
+<!-- ─── HERO + VALUE PROPS BAND (DARK -> seamless cream wave) ────────── -->
+<div class="hero-band" data-nav-theme="dark">
+  <section class="hero" id="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__tag">Surf forecasts that know you</p>
 
-      <h1 class="hero__headline">
-        Score every<br>
-        <span class="hero__headline-wave">wave</span><span style="color: var(--orange);">.</span>
-      </h1>
+        <h1 class="hero__headline">
+          Score every<br>
+          <span class="hero__headline-wave">wave</span><span style="color: var(--orange);">.</span>
+        </h1>
 
-      <p class="hero__sub">
-        Every hour scored 0–10 for your board and your level so you know in seconds where to surf, when to go, and when to skip.
-      </p>
+        <p class="hero__sub">
+          Every hour scored 0–10 for your board and your level so you know in seconds where to surf, when to go, and when to skip.
+        </p>
 
-      <div class="cta-row">
-        <a class="cta-store" href="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=hero-landing&amp;mt=8">
-          <svg class="cta-store__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.05 12.04c-.03-2.79 2.28-4.13 2.39-4.2-1.3-1.9-3.33-2.16-4.05-2.19-1.72-.18-3.36 1.01-4.24 1.01-.88 0-2.22-.99-3.66-.96-1.88.03-3.62 1.09-4.59 2.78-1.95 3.4-.5 8.42 1.4 11.18.93 1.35 2.04 2.86 3.49 2.81 1.4-.06 1.93-.91 3.63-.91s2.18.91 3.66.88c1.51-.03 2.47-1.38 3.39-2.73 1.07-1.56 1.51-3.07 1.54-3.15-.03-.02-2.95-1.13-2.98-4.52zM14.42 4.07C15.18 3.13 15.7 1.84 15.56.55c-1.1.04-2.44.73-3.23 1.66-.7.82-1.33 2.14-1.17 3.4 1.24.1 2.5-.62 3.26-1.54z"/>
-          </svg>
-          <span class="cta-store__label">
-            <span class="cta-store__small">Download on the</span>
-            <span class="cta-store__big">App Store</span>
+        <div class="cta-row">
+          <a class="cta-store" href="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=hero-landing&amp;mt=8">
+            <svg class="cta-store__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 12.04c-.03-2.79 2.28-4.13 2.39-4.2-1.3-1.9-3.33-2.16-4.05-2.19-1.72-.18-3.36 1.01-4.24 1.01-.88 0-2.22-.99-3.66-.96-1.88.03-3.62 1.09-4.59 2.78-1.95 3.4-.5 8.42 1.4 11.18.93 1.35 2.04 2.86 3.49 2.81 1.4-.06 1.93-.91 3.63-.91s2.18.91 3.66.88c1.51-.03 2.47-1.38 3.39-2.73 1.07-1.56 1.51-3.07 1.54-3.15-.03-.02-2.95-1.13-2.98-4.52zM14.42 4.07C15.18 3.13 15.7 1.84 15.56.55c-1.1.04-2.44.73-3.23 1.66-.7.82-1.33 2.14-1.17 3.4 1.24.1 2.5-.62 3.26-1.54z"/>
+            </svg>
+            <span class="cta-store__label">
+              <span class="cta-store__small">Download on the</span>
+              <span class="cta-store__big">App Store</span>
+            </span>
+          </a>
+          <a class="cta-store" href="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dhero%26utm_campaign%3Dlanding">
+            <svg class="cta-store__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#34A853" d="M3.6 20.5c.5.5 1.2.5 1.9.2L15 15.3l-2.8-2.8L3.6 20.5z"/>
+              <path fill="#FBBC04" d="M20.7 11l-3.2-1.9-3.2 2.8 3.2 2.8 3.2-1.9c.9-.5.9-1.4 0-1.8z"/>
+              <path fill="#4285F4" d="M5.5 3.3c-.4-.2-.8-.2-1.2-.1l9.2 8.7L15.1 9 5.5 3.3z"/>
+              <path fill="#EA4335" d="M3.6 3.5c-.2.4-.3.8-.3 1.3v14.4c0 .5.1.9.3 1.3l8.4-8.4-8.4-8.6z"/>
+            </svg>
+            <span class="cta-store__label">
+              <span class="cta-store__small">Get it on</span>
+              <span class="cta-store__big">Google Play</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero__trust">
+          <span class="hero__rating" aria-label="Rated 5.0 out of 5 on the App Store">
+            <span class="hero__rating-stars" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </span>
+            <span><strong>5.0</strong> App Store</span>
           </span>
-        </a>
-        <a class="cta-store" href="https://play.google.com/store/apps/details?id=com.wavecheck.app&amp;referrer=utm_source%3Dwavecheck_web%26utm_medium%3Dhero%26utm_campaign%3Dlanding">
-          <svg class="cta-store__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#34A853" d="M3.6 20.5c.5.5 1.2.5 1.9.2L15 15.3l-2.8-2.8L3.6 20.5z"/>
-            <path fill="#FBBC04" d="M20.7 11l-3.2-1.9-3.2 2.8 3.2 2.8 3.2-1.9c.9-.5.9-1.4 0-1.8z"/>
-            <path fill="#4285F4" d="M5.5 3.3c-.4-.2-.8-.2-1.2-.1l9.2 8.7L15.1 9 5.5 3.3z"/>
-            <path fill="#EA4335" d="M3.6 3.5c-.2.4-.3.8-.3 1.3v14.4c0 .5.1.9.3 1.3l8.4-8.4-8.4-8.6z"/>
-          </svg>
-          <span class="cta-store__label">
-            <span class="cta-store__small">Get it on</span>
-            <span class="cta-store__big">Google Play</span>
-          </span>
-        </a>
+          <span class="hero__trust-sep" aria-hidden="true"></span>
+          <span class="hero__trust-stat">2,600+ spots</span>
+          <span class="hero__trust-sep hero__trust-sep--hide-sm" aria-hidden="true"></span>
+          <span class="hero__trust-stat">Free on iOS &amp; Android</span>
+        </div>
+
+        <div class="hero__web-box">
+          <a class="hero__explore" href="/surf-forecast">Check a live spot forecast on the web →</a>
+          <div class="hero__boards" aria-label="Today's picks by area">
+            <span>Today's picks:</span>
+            <a class="hero__board-chip" href="/board/peniche">Peniche</a>
+            <a class="hero__board-chip" href="/board/ericeira">Ericeira</a>
+            <a class="hero__board-chip" href="/board/lisbon">Lisbon</a>
+            <a class="hero__board-chip" href="/board/bali">Bali</a>
+          </div>
+        </div>
       </div>
 
-      <!-- Real 5.0 App Store average. Keep this honest — update if it moves. -->
-      <div class="hero__rating" aria-label="Rated 5.0 out of 5 on the App Store">
-        <span class="hero__rating-stars" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </span>
-        <span><strong>5.0</strong> on the App Store</span>
-      </div>
-
-      <div class="hero__meta">
-        <span>2,600+ spots</span>
-        <span>iOS + Android</span>
-        <span>Free to download</span>
-      </div>
-
-      <a class="hero__explore" href="/surf-forecast">Or check a live spot forecast on the web →</a>
-      <div class="hero__boards" aria-label="Today's picks by area">
-        <span>Today's picks:</span>
-        <a class="hero__board-chip" href="/board/peniche">Peniche</a>
-        <a class="hero__board-chip" href="/board/ericeira">Ericeira</a>
-        <a class="hero__board-chip" href="/board/lisbon">Lisbon</a>
-        <a class="hero__board-chip" href="/board/bali">Bali</a>
-      </div>
-    </div>
-
-    <div class="hero__device">
-      <div class="phone">
-        <div class="phone__screen" id="heroScreen">
-          <img src="home_web.webp" alt="WaveCheck home screen" class="is-active" fetchpriority="high" width="340" height="737">
-          <img src="map_web.webp" alt="WaveCheck spot map" loading="lazy" width="340" height="737" aria-hidden="true">
-          <img src="digest_web.webp" alt="WaveCheck daily digest" loading="lazy" width="340" height="737" aria-hidden="true">
+      <div class="hero__device" id="heroDevice">
+        <div class="phone">
+          <div class="phone__screen" id="heroScreen">
+            <img src="home_v23.webp" alt="WaveCheck home screen with personalized scores" class="is-active" fetchpriority="high" width="470" height="1024">
+            <img src="spot_v23.webp" alt="WaveCheck spot forecast with swell arrows and tide curve" loading="lazy" width="470" height="1024">
+            <img src="map_v23.webp" alt="WaveCheck interactive world surf map" loading="lazy" width="470" height="1024">
+            <img src="sessions_v23.webp" alt="WaveCheck surf session journal" loading="lazy" width="470" height="1024">
+          </div>
+        </div>
+        <div class="phone-tabs" role="tablist" aria-label="App screen preview">
+          <button type="button" class="phone-tab is-active" data-screen="0" role="tab" aria-selected="true">Home</button>
+          <button type="button" class="phone-tab" data-screen="1" role="tab" aria-selected="false">Spot</button>
+          <button type="button" class="phone-tab" data-screen="2" role="tab" aria-selected="false">Map</button>
+          <button type="button" class="phone-tab" data-screen="3" role="tab" aria-selected="false">Sessions</button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <svg class="hero__waves" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,40 C200,10 400,60 600,35 C800,10 1000,55 1200,30 L1200,70 L0,70 Z" fill="rgba(10,142,125,0.18)"/>
-    <path d="M0,55 C200,30 400,70 600,50 C800,30 1000,68 1200,48 L1200,70 L0,70 Z" fill="rgba(230,139,47,0.10)"/>
+  <!-- Value Props (seamless dark strip above the cream wave) -->
+  <section class="props">
+    <div class="container">
+      <div class="props__row">
+
+        <a href="#scoring" class="prop reveal">
+          <div class="prop__icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <h3 class="prop__title">Your scores</h3>
+          <p class="prop__copy">Every wave scored against your board, your skill, and what each spot actually needs.</p>
+        </a>
+
+        <a href="#alerts" class="prop reveal">
+          <div class="prop__icon">
+            <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0v4l2 3H4l2-3V8z"/><path d="M10 19a2 2 0 004 0"/></svg>
+          </div>
+          <h3 class="prop__title">Smart alerts</h3>
+          <p class="prop__copy">Set your threshold or exact swell rules. Get a push the evening before when it hits.</p>
+        </a>
+
+        <a href="#sessions" class="prop reveal">
+          <div class="prop__icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+          </div>
+          <h3 class="prop__title">Sessions</h3>
+          <p class="prop__copy">Log every paddle with automatic conditions. See what others surfed at the same spot.</p>
+        </a>
+
+        <a href="#partners" class="prop reveal">
+          <div class="prop__icon">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          </div>
+          <h3 class="prop__title">Stay &amp; Rent</h3>
+          <p class="prop__copy">Live cams, wetsuit tips, and local surf houses and rentals right beside the forecast.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless wave transition straight into the cream #scoring section -->
+  <svg class="wave-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,34 C240,8 480,58 720,30 C960,2 1200,52 1440,24 L1440,72 L0,72 Z" fill="rgba(10,142,125,0.22)"/>
+    <path d="M0,48 C280,22 520,68 760,44 C1020,18 1240,60 1440,38 L1440,72 L0,72 Z" fill="#FAF8EA"/>
   </svg>
-</section>
-
-<!-- ─── VALUE PROPS (DARK) ───────────────────────────────────────────── -->
-<section class="props">
-  <div class="container">
-    <div class="props__row">
-
-      <a href="#scoring" class="prop reveal">
-        <div class="prop__icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-        </div>
-        <h3 class="prop__title">Your scores</h3>
-        <p class="prop__copy">Every wave scored against your board, your skill, and what each spot actually needs.</p>
-      </a>
-
-      <a href="#alerts" class="prop reveal">
-        <div class="prop__icon">
-          <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0v4l2 3H4l2-3V8z"/><path d="M10 19a2 2 0 004 0"/></svg>
-        </div>
-        <h3 class="prop__title">Alerts</h3>
-        <p class="prop__copy">Save the conditions you care about. Wake up to a push when they're going to hit.</p>
-      </a>
-
-      <a href="#sessions" class="prop reveal">
-        <div class="prop__icon">
-          <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
-        </div>
-        <h3 class="prop__title">Sessions</h3>
-        <p class="prop__copy">Log every paddle. Browse what others surfed at the same spot.</p>
-      </a>
-
-      <a href="#partners" class="prop reveal">
-        <div class="prop__icon">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-        </div>
-        <h3 class="prop__title">Stay &amp; Rent</h3>
-        <p class="prop__copy">Live cams, wetsuit tips, and local surf houses and rentals right beside the forecast.</p>
-      </a>
-
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ─── PERSONALIZED SCORING (CREAM) ─────────────────────────────────── -->
-<section class="section scoring" id="scoring">
+<section class="section scoring" id="scoring" data-nav-theme="cream">
   <div class="container scoring__grid">
     <div class="reveal">
       <p class="eyebrow eyebrow--teal">Scoring</p>
@@ -1676,10 +1686,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         <span style="color: var(--orange)">different scores.</span>
       </h2>
       <p class="lede lede--light">
-        Generic surf reports give everyone the same rating. WaveCheck
-        knows whether you ride a soft top, longboard, shortboard or kite, and what level
-        you're at. A "good" day for one surfer can be a wasted drive for
-        another.
+        Generic surf reports give everyone the same rating. WaveCheck knows whether you ride a soft top, longboard, shortboard or kite, and what level you're at. A "good" day for one surfer can be a wasted drive for another.
       </p>
       <p class="scoring__safety">
         <strong>Beginner safety built in:</strong> WaveCheck never recommends rocky reefs, dumping shorebreaks, or expert-only breaks to beginners.
@@ -1693,8 +1700,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         <button type="button" class="compare-pill" data-profile="longboard-adv" role="tab" aria-selected="false">Longboard · Adv.</button>
         <button type="button" class="compare-pill" data-profile="kite-int" role="tab" aria-selected="false">Kite · Int.</button>
       </div>
-      <!-- The shared forecast line makes the comparison honest: it's the
-           SAME conditions, scored across different profiles. -->
       <p class="compare-source">Same forecast · 1.4m · 12s · NW · light offshore (6 km/h)</p>
       <div class="compare">
         <div class="compare-card compare-card--them">
@@ -1715,7 +1720,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 </section>
 
 <!-- ─── ALERTS (DARK) ───────────────────────────────────────────────── -->
-<section class="section alerts" id="alerts">
+<section class="section alerts" id="alerts" data-nav-theme="dark">
   <div class="container alerts__grid">
     <div class="reveal">
       <p class="eyebrow eyebrow--orange">Alerts</p>
@@ -1725,29 +1730,28 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         We'll <span style="color: var(--orange)">wake you up.</span>
       </h2>
       <p class="lede lede--dark">
-        Pick a minimum score from the app or save the conditions you care about for each spot, any combination
-        of size, wind, period, and tide. Get a push the moment they're about to hit.
+        Pick a minimum score or save the exact conditions you care about for each spot: wave height, wind, period, and tide. Get a push the evening before when daylight windows line up.
       </p>
 
       <div class="ios-notif">
         <div class="ios-notif__app-icon">
-          <img src="splash_logo_sm.webp" alt="" width="38" height="38">
+          <img src="app_icon_sm.webp" alt="WaveCheck icon" width="40" height="40">
         </div>
         <div>
           <div class="ios-notif__head">
             <span class="ios-notif__app-name">WaveCheck</span>
             <span class="ios-notif__time">now</span>
           </div>
-          <p class="ios-notif__title">Praia do Lagide</p>
-          <p class="ios-notif__body">Tomorrow 8am · 2m at 11s · offshore</p>
+          <p class="ios-notif__title">Praia do Lagide tomorrow 8am–11am, 1.8m</p>
+          <p class="ios-notif__body">12s period, Offshore</p>
         </div>
       </div>
     </div>
 
-    <div class="reveal" style="justify-self: center; width: min(100%, 310px);">
-      <div class="phone phone--light">
+    <div class="reveal alerts__device">
+      <div class="phone phone--with-notch">
         <div class="phone__screen">
-          <img src="alerts_web.webp" alt="WaveCheck spot preferences" class="is-active" loading="lazy" width="310" height="672">
+          <img src="alerts_web.webp?v=3" alt="WaveCheck spot preferences" class="is-active" loading="lazy" width="306" height="667">
         </div>
       </div>
     </div>
@@ -1755,7 +1759,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 </section>
 
 <!-- ─── SESSIONS (CREAM) ──────────────────────────────────────────────── -->
-<section class="section sessions" id="sessions">
+<section class="section sessions" id="sessions" data-nav-theme="cream">
   <div class="container sessions__grid">
     <div class="reveal">
       <p class="eyebrow eyebrow--teal">Sessions</p>
@@ -1764,12 +1768,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         See <span style="color: var(--orange)">everyone else's.</span>
       </h2>
       <p class="lede lede--light">
-        Every spot has a feed of what's been surfed there lately, saved with the exact swell, wind and tide at the time. See what board, what skill level, and how it actually went.
+        Every spot has a feed of what's been surfed there lately, saved automatically with the exact swell, wind and tide at the time. See what board, what skill level, and how it actually went.
       </p>
     </div>
 
     <div class="reveal">
-      <p style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--on-light-muted); margin: 0 0 4px;">Recent sessions · Molhe Leste</p>
+      <p class="session-list-label">Recent sessions · Molhe Leste</p>
       <div class="session-list">
         <div class="session-row">
           <div class="session-row__head">
@@ -1844,8 +1848,113 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </section>
 
+<!-- ─── 2,600+ SPOTS (DARK) ──────────────────────────────────────────── -->
+<section class="section spots" id="spots" data-nav-theme="dark">
+  <div class="container">
+    <p class="eyebrow eyebrow--orange" style="text-align: center;">Worldwide</p>
+    <p class="spots__big">2,600+</p>
+    <p class="spots__lede">
+      Every coast that surfs, with local tides and spot-accurate wave heights. Tap any break to see today's forecast:
+    </p>
+
+    <div class="spots__chips">
+      <a class="spot-chip spot-chip--featured" href="/surf-forecast/portugal/praia-dos-supertubos-87">Supertubos</a>
+      <a class="spot-chip spot-chip--featured" href="/surf-forecast/united-states/backdoor-pipeline-3047">Pipeline</a>
+      <a class="spot-chip" href="/surf-forecast/united-states/mavericks-3088">Mavericks</a>
+      <a class="spot-chip" href="/surf-forecast/france/plage-centrale-hossegor-57">Hossegor</a>
+      <a class="spot-chip" href="/surf-forecast/south-africa/jeffreys-bay-j-bay-4066">Jeffreys Bay</a>
+      <a class="spot-chip" href="/surf-forecast/indonesia/uluwatu-3229">Uluwatu</a>
+      <a class="spot-chip" href="/surf-forecast/australia/snapper-rocks-3278">Snapper Rocks</a>
+      <a class="spot-chip" href="/surf-forecast/united-states/lower-trestles-3864">Lower Trestles</a>
+      <a class="spot-chip" href="/surf-forecast/spain/mundaka-2588">Mundaka</a>
+      <a class="spot-chip" href="/surf-forecast/portugal/praia-do-norte-nazare-78">Nazaré</a>
+      <a class="spot-chip" href="/surf-forecast/portugal/ribeira-d-ilhas-4082">Ribeira d'Ilhas</a>
+      <a class="spot-chip" href="/surf-forecast">Browse all 2,600+ spots →</a>
+    </div>
+
+    <p class="spots__boards-label">Where to surf today · Daily picks by skill level</p>
+    <div class="spots__chips" style="margin-top: 0;">
+      <a class="spot-chip spot-chip--board" href="/board/peniche">Peniche</a>
+      <a class="spot-chip spot-chip--board" href="/board/ericeira">Ericeira</a>
+      <a class="spot-chip spot-chip--board" href="/board/lisbon">Lisbon</a>
+      <a class="spot-chip spot-chip--board" href="/board/algarve">Algarve</a>
+      <a class="spot-chip spot-chip--board" href="/board/landes">Landes</a>
+      <a class="spot-chip spot-chip--board" href="/board/bali">Bali</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS (CREAM) ──────────────────────────────────────────────── -->
+<section class="section reviews" id="reviews" data-nav-theme="cream">
+  <div class="container">
+    <p class="eyebrow eyebrow--teal" style="text-align: center;">Surfers say</p>
+
+    <div class="reviews__rating reveal">
+      <p class="reviews__score">5.0</p>
+      <div class="reviews__stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="reviews__sub">on the App Store</p>
+    </div>
+
+    <div class="reviews__grid">
+      <div class="review-card reveal">
+        <div class="review-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card__quote">"I was using Windguru, Windy and Surfline, and this app has everything together. Recommended."</p>
+        <p class="review-card__who">Surf coach · Peniche, 15 years</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card__quote">"It takes the effort and guesswork out of working out surf conditions, giving me time back to surf the best spot."</p>
+        <p class="review-card__who">App Store · United Kingdom</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card__quote">"As a beginner, finding the right spots has been crucial. Already making the learning process less intimidating."</p>
+        <p class="review-card__who">App Store · France</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card__quote">"Perfect for my upcoming surf trip to Portugal. Pretty intuitive, surf's up!"</p>
+        <p class="review-card__who">App Store · Sweden</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─── FOR SURF HOUSES & SCHOOLS (DARK) ─────────────────────────────── -->
-<section class="section partners" id="partners">
+<section class="section partners" id="partners" data-nav-theme="dark">
   <div class="container partners__grid">
     <div class="reveal">
       <p class="eyebrow eyebrow--orange">For surf houses &amp; schools</p>
@@ -1903,7 +2012,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
           </div>
         </div>
         <div class="partner-preview__foot">
-          <span>Live Tide Curve · 16°C · 4/3mm</span>
+          <span>Live Tides · 16°C · 4/3mm</span>
           <span>Updated hourly</span>
         </div>
       </div>
@@ -1911,117 +2020,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </section>
 
-<!-- ─── 2,600+ SPOTS (DARK) ──────────────────────────────────────────── -->
-<section class="section spots">
-  <div class="container">
-    <p class="eyebrow eyebrow--orange" style="text-align: center;">Worldwide</p>
-    <p class="spots__big">2,600+</p>
-    <p class="spots__lede">
-      Every coast that surfs, with local tides and spot-accurate wave heights. Tap any spot to see today's forecast:
-    </p>
-
-    <div class="spots__chips">
-      <a class="spot-chip spot-chip--featured" href="/surf-forecast/portugal/praia-dos-supertubos-87">Supertubos</a>
-      <a class="spot-chip spot-chip--featured" href="/surf-forecast/united-states/backdoor-pipeline-3047">Pipeline</a>
-      <a class="spot-chip" href="/surf-forecast/united-states/mavericks-3088">Mavericks</a>
-      <a class="spot-chip" href="/surf-forecast/france/plage-centrale-hossegor-57">Hossegor</a>
-      <a class="spot-chip" href="/surf-forecast/south-africa/jeffreys-bay-j-bay-4066">Jeffreys Bay</a>
-      <a class="spot-chip" href="/surf-forecast/indonesia/uluwatu-3229">Uluwatu</a>
-      <a class="spot-chip" href="/surf-forecast/australia/snapper-rocks-3278">Snapper Rocks</a>
-      <a class="spot-chip" href="/surf-forecast/united-states/lower-trestles-3864">Lower Trestles</a>
-      <a class="spot-chip" href="/surf-forecast/spain/mundaka-2588">Mundaka</a>
-      <a class="spot-chip" href="/surf-forecast/portugal/praia-do-norte-nazare-78">Nazaré</a>
-      <a class="spot-chip" href="/surf-forecast/portugal/ribeira-d-ilhas-4082">Ribeira d'Ilhas</a>
-      <a class="spot-chip" href="/surf-forecast">Browse all 2,600+ spots →</a>
-    </div>
-
-    <p class="spots__boards-label">Where to surf today · Daily picks by skill level</p>
-    <div class="spots__chips" style="margin-top: 0;">
-      <a class="spot-chip spot-chip--board" href="/board/peniche">Peniche</a>
-      <a class="spot-chip spot-chip--board" href="/board/ericeira">Ericeira</a>
-      <a class="spot-chip spot-chip--board" href="/board/lisbon">Lisbon</a>
-      <a class="spot-chip spot-chip--board" href="/board/algarve">Algarve</a>
-      <a class="spot-chip spot-chip--board" href="/board/landes">Landes</a>
-      <a class="spot-chip spot-chip--board" href="/board/bali">Bali</a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── REVIEWS (CREAM) ──────────────────────────────────────────────── -->
-<section class="section reviews">
-  <div class="container">
-    <p class="eyebrow eyebrow--teal" style="text-align:center;">Surfers say</p>
-
-    <div class="reviews__rating reveal">
-      <p class="reviews__score">5.0</p>
-      <div class="reviews__stars" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      </div>
-      <p class="reviews__sub">on the App Store</p>
-    </div>
-
-    <div class="reviews__grid">
-      <div class="review-card reveal">
-        <div class="review-card__stars" aria-label="5 out of 5 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p class="review-card__quote">"I was using Windguru, Windy and Surfline — this app has everything together. Recommended."</p>
-        <p class="review-card__who">Surf coach · Peniche, 15 years</p>
-      </div>
-
-      <div class="review-card reveal">
-        <div class="review-card__stars" aria-label="5 out of 5 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p class="review-card__quote">"It takes the effort and guesswork out of working out surf conditions — gives me time back to surf the best spot."</p>
-        <p class="review-card__who">App Store · United Kingdom</p>
-      </div>
-
-      <div class="review-card reveal">
-        <div class="review-card__stars" aria-label="5 out of 5 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p class="review-card__quote">"As a beginner, finding the right spots has been crucial — already making the learning process less intimidating."</p>
-        <p class="review-card__who">App Store · France</p>
-      </div>
-
-      <div class="review-card reveal">
-        <div class="review-card__stars" aria-label="5 out of 5 stars">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        </div>
-        <p class="review-card__quote">"Perfect for my upcoming surf trip to Portugal. Pretty intuitive — surf's up!"</p>
-        <p class="review-card__who">App Store · Sweden</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── SIMPLE PRICING (CREAM) ───────────────────────────────────────── -->
-<section class="section pricing" id="pricing">
+<!-- ─── SIMPLE PRICING (CREAM -> smooth dark wave into outro) ────────── -->
+<section class="section pricing" id="pricing" data-nav-theme="cream">
   <div class="container">
     <div class="pricing__head reveal">
       <p class="eyebrow eyebrow--teal">Simple pricing</p>
-      <h2 class="display display--l">Start free. Upgrade when you want more days.</h2>
+      <h2 class="display display--m">Start free. Upgrade when you want <span style="color: var(--orange)">more days.</span></h2>
     </div>
     <div class="pricing__grid">
       <div class="plan-card reveal">
@@ -2054,17 +2058,23 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       </div>
     </div>
   </div>
+
+  <!-- Clean wave transition back into the dark #download outro -->
+  <svg class="wave-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C260,12 520,60 780,32 C1040,4 1260,54 1440,26 L1440,72 L0,72 Z" fill="rgba(10,142,125,0.16)"/>
+    <path d="M0,50 C300,24 560,68 840,42 C1100,18 1280,58 1440,36 L1440,72 L0,72 Z" fill="#203645"/>
+  </svg>
 </section>
 
 <!-- ─── OUTRO + FINAL CTA (DARK) ─────────────────────────────────────── -->
-<section class="outro reveal" id="download">
+<section class="outro reveal" id="download" data-nav-theme="dark">
   <div class="container">
     <h2 class="outro__headline">
       Score every<br>
       <em>wave<span style="color: var(--orange);">.</span></em>
     </h2>
     <p class="outro__lede">
-      Free to download. iOS + Android.
+      Free to download on iOS and Android.
     </p>
     <div class="cta-row">
       <a class="cta-store" href="https://apps.apple.com/app/wavecheck-surf-forecast/id6759298516?pt=128355585&amp;ct=outro-landing&amp;mt=8">
@@ -2101,7 +2111,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 </section>
 
 <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
-<footer class="footer">
+<footer class="footer" id="footer" data-nav-theme="dark">
   <div class="footer__inner">
     <nav class="footer__forecasts" aria-label="Surf forecasts by country">
       <a href="/surf-forecast"><strong>Surf forecasts</strong></a>
@@ -2120,6 +2130,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     </nav>
     <div class="footer__links">
       <a href="#partners">For Surf Houses</a>
+      <a href="#pricing">Pricing</a>
       <a href="/board/peniche">Daily Picks</a>
       <a href="mailto:hello@wavecheck.surf">Partnerships</a>
       <a href="mailto:support@wavecheck.surf">Support</a>
@@ -2134,7 +2145,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 <!-- ─── STICKY MOBILE DOWNLOAD BAR ────────────────────────────────────── -->
 <div class="mobile-bar" id="mobileBar" aria-label="Download WaveCheck">
   <div class="mobile-bar__brand">
-    <img src="splash_logo_sm.webp" alt="WaveCheck" width="34" height="34">
+    <img src="app_icon_sm.webp" alt="WaveCheck" width="36" height="36">
     <div>
       <p class="mobile-bar__title">WaveCheck</p>
       <p class="mobile-bar__sub">Free · 2,600+ spots scored</p>
@@ -2146,13 +2157,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 </div>
 
 <script>
-// Platform-aware store CTAs — on a phone, download CTAs go straight to that
-// platform's store instead of scrolling to the dual-badge section. Desktop
-// and unknown UAs keep the #download scroll fallback.
+// Platform-aware store CTAs
 (function () {
   const ua = navigator.userAgent || navigator.vendor || '';
   const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-    // iPadOS 13+ reports as Mac; disambiguate by touch support.
     (/Macintosh/i.test(ua) && 'ontouchend' in document);
   const isAndroid = /Android/i.test(ua);
 
@@ -2175,14 +2183,16 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     }
   });
 
-  // Show sticky mobile bar only after scrolling past #hero and before #download.
+  // Show sticky mobile bar only after scrolling past #hero and before #download / #footer
   const bar = document.getElementById('mobileBar');
   const hero = document.getElementById('hero');
   const outro = document.getElementById('download');
+  const footer = document.getElementById('footer');
   if (bar && hero && outro && 'IntersectionObserver' in window) {
     let heroVisible = true;
     let outroVisible = false;
-    const sync = () => bar.classList.toggle('is-visible', !heroVisible && !outroVisible);
+    let footerVisible = false;
+    const sync = () => bar.classList.toggle('is-visible', !heroVisible && !outroVisible && !footerVisible);
     new IntersectionObserver((entries) => {
       heroVisible = entries[0].isIntersecting;
       sync();
@@ -2190,7 +2200,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     new IntersectionObserver((entries) => {
       outroVisible = entries[0].isIntersecting;
       sync();
-    }, { threshold: 0.1 }).observe(outro);
+    }, { threshold: 0.08 }).observe(outro);
+    if (footer) {
+      new IntersectionObserver((entries) => {
+        footerVisible = entries[0].isIntersecting;
+        sync();
+      }, { threshold: 0.05 }).observe(footer);
+    }
   }
 })();
 
@@ -2206,7 +2222,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     'softtop-beg': {
       score: '4',
       band: 'fair',
-      verdict: 'Too steep and overhead for learning on a soft top, try a sheltered bay or the white water.',
+      verdict: 'Too steep and overhead for learning on a soft top. Try a sheltered bay or the white water.',
       divider: 'For: soft top · beginner',
     },
     'longboard-adv': {
@@ -2246,18 +2262,54 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   });
 })();
 
-// Hero phone screen rotator
+// Hero phone screen switcher + gentle auto-rotate (pauses on hover or user click)
 (function () {
+  const device = document.getElementById('heroDevice');
   const screen = document.getElementById('heroScreen');
   if (!screen) return;
   const imgs = Array.from(screen.querySelectorAll('img'));
+  const tabs = Array.from(document.querySelectorAll('.phone-tab'));
   if (imgs.length < 2) return;
+
   let active = 0;
-  setInterval(() => {
-    imgs[active].classList.remove('is-active');
-    active = (active + 1) % imgs.length;
-    imgs[active].classList.add('is-active');
-  }, 4000);
+  let paused = false;
+  let timer = null;
+
+  const setActive = (idx) => {
+    active = idx;
+    imgs.forEach((img, i) => img.classList.toggle('is-active', i === active));
+    tabs.forEach((tab, i) => {
+      const on = i === active;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  };
+
+  const start = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stop();
+    timer = setInterval(() => {
+      if (!paused) setActive((active + 1) % imgs.length);
+    }, 4500);
+  };
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.screen);
+      if (!Number.isNaN(idx)) {
+        setActive(idx);
+        paused = true;
+        stop();
+      }
+    });
+  });
+
+  if (device) {
+    device.addEventListener('mouseenter', () => { paused = true; });
+    device.addEventListener('mouseleave', () => { if (timer) paused = false; });
+  }
+  start();
 })();
 
 // Scroll reveal
@@ -2275,33 +2327,42 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
         }
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 })();
 
-// Nav appearance toggle
+// Deterministic sticky navbar color sync (zero IntersectionObserver flicker)
 (function () {
   const nav = document.getElementById('nav');
-  if (!nav || !('IntersectionObserver' in window)) return;
-  const creamSelectors = '.scoring, .sessions, .reviews, .pricing';
-  const creamObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
-        nav.classList.add('is-on-cream');
-      }
-    });
-  }, { threshold: [0, 0.3, 0.7] });
-  document.querySelectorAll(creamSelectors).forEach((el) => creamObserver.observe(el));
+  const bands = Array.from(document.querySelectorAll('[data-nav-theme]'));
+  if (!nav || !bands.length) return;
 
-  const darkObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
-        nav.classList.remove('is-on-cream');
+  let rafPending = false;
+  const syncNav = () => {
+    rafPending = false;
+    const probeY = Math.max(24, nav.offsetHeight * 0.6);
+    let theme = 'dark';
+    for (const band of bands) {
+      const rect = band.getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom > probeY) {
+        theme = band.dataset.navTheme || 'dark';
+        break;
       }
-    });
-  }, { threshold: [0, 0.3, 0.7] });
-  document.querySelectorAll('.hero, .props, .alerts, .partners, .spots, .outro').forEach((el) => darkObserver.observe(el));
+    }
+    nav.classList.toggle('is-on-cream', theme === 'cream');
+  };
+
+  const onScroll = () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(syncNav);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  syncNav();
 })();
 </script>
 
