@@ -4,7 +4,13 @@
     "details": [
       {
         "appID": "ST7J8R4AK6.com.austin.wavecheckfrontend",
-        "paths": ["/spot/*", "/forecast/*"]
+        "appIDs": ["ST7J8R4AK6.com.austin.wavecheckfrontend"],
+        "paths": ["/spot/*", "/forecast/*", "/surf-forecast/*/*"],
+        "components": [
+          { "/": "/spot/*" },
+          { "/": "/forecast/*" },
+          { "/": "/surf-forecast/*/*", "?": { "call": "*" } }
+        ]
       }
     ]
   }
