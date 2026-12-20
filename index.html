@@ -1172,6 +1172,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
+}
+.footer__forecasts--countries {
+  padding-bottom: 10px;
+}
+.footer__forecasts--spots {
   padding-bottom: 16px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--on-dark-faint);
@@ -1618,7 +1623,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
 <footer class="footer" id="footer" data-nav-theme="dark">
   <div class="footer__inner">
-    <nav class="footer__forecasts" aria-label="Surf forecasts by country">
+    <nav class="footer__forecasts footer__forecasts--countries" aria-label="Surf forecasts by country">
       <a href="/surf-forecast"><strong>Surf forecasts</strong></a>
       <a href="/surf-forecast/portugal">Portugal</a>
       <a href="/surf-forecast/spain">Spain</a>
@@ -1632,6 +1637,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       <a href="/surf-forecast/mexico">Mexico</a>
       <a href="/surf-forecast/brazil">Brazil</a>
       <a href="/surf-forecast/south-africa">South Africa</a>
+    </nav>
+    <nav class="footer__forecasts footer__forecasts--spots" aria-label="Popular surf spot forecasts">
+      <a href="/surf-forecast"><strong>Popular breaks</strong></a>
+      <a href="/surf-forecast/portugal/praia-dos-supertubos-87">Supertubos</a>
+      <a href="/surf-forecast/portugal/ribeira-d-ilhas-4082">Ribeira d'Ilhas</a>
+      <a href="/surf-forecast/france/plage-centrale-hossegor-57">Hossegor</a>
+      <a href="/surf-forecast/united-states/backdoor-pipeline-3047">Pipeline</a>
+      <a href="/surf-forecast/indonesia/uluwatu-3229">Uluwatu</a>
+      <a href="/surf-forecast/australia/snapper-rocks-3278">Snapper Rocks</a>
     </nav>
     <div class="footer__links">
       <a href="/partners">For Surf Houses</a>
