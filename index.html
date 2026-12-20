@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="preload" as="image" href="home_v23.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="sunset_outro_bg.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="app_icon_sm.webp" type="image/webp">
 
 <!-- Structured data -->
@@ -221,20 +221,21 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .nav__cta:hover { transform: translateY(-1px); background: var(--orange-bright); }
 @media (max-width: 480px) { .nav__link { display: none; } }
 
-/* ── Hero (DARK + atmospheric aerial ocean swell -> cream wave) ─────────── */
+/* ── Hero (DARK + full-bleed golden-hour surfer -> cream wave) ─────────── */
 .hero {
-  background: #182C38;
+  background: #182835;
   color: var(--on-dark);
-  padding: clamp(32px, 4.5vw, 60px) 0 clamp(96px, 11vw, 138px);
+  padding: clamp(64px, 9.5vw, 128px) 0 clamp(112px, 13vw, 168px);
   position: relative;
   overflow: hidden;
+  text-align: center;
 }
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('ocean_hero_bg.webp') center / cover no-repeat;
-  opacity: 0.22;
+  background: url('sunset_outro_bg.webp') center 42% / cover no-repeat;
+  opacity: 0.56;
   pointer-events: none;
   z-index: 0;
 }
@@ -243,26 +244,23 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 60% at 75% 32%, rgba(10, 142, 125, 0.16), transparent 65%),
-    linear-gradient(180deg, rgba(21, 38, 49, 0.78) 0%, rgba(28, 49, 63, 0.84) 55%, rgba(32, 54, 69, 0.96) 100%);
+    radial-gradient(ellipse 64% 52% at 50% 42%, rgba(236, 142, 47, 0.14), transparent 68%),
+    linear-gradient(180deg, rgba(21, 37, 48, 0.78) 0%, rgba(21, 37, 48, 0.46) 46%, rgba(21, 37, 48, 0.90) 100%);
   pointer-events: none;
   z-index: 1;
 }
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: clamp(36px, 5.5vw, 72px);
-  align-items: center;
+.hero__inner {
   position: relative;
   z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.hero__grid > *,
 .scoring__grid > *,
 .alerts__grid > *,
 .sessions__grid > * { min-width: 0; }
-@media (max-width: 860px) {
-  .hero__grid { grid-template-columns: 1fr; gap: 48px; }
-}
 
 .hero__tag {
   font-family: var(--mono);
@@ -270,25 +268,28 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--orange-bright);
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
-.hero__tag::before {
+.hero__tag::before,
+.hero__tag::after {
   content: '';
   width: 22px;
   height: 1.5px;
   background: var(--orange-bright);
+  opacity: 0.85;
 }
 
 .hero__headline {
   font-family: var(--display);
-  font-size: clamp(48px, 8.2vw, 96px);
+  font-size: clamp(54px, 9.4vw, 110px);
   line-height: 0.93;
   letter-spacing: -0.01em;
   margin: 0;
   color: var(--on-dark);
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
 }
 .hero__headline-wave {
   color: var(--orange);
@@ -308,16 +309,17 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 
 .hero__sub {
-  margin: 24px 0 0;
-  font-size: clamp(17px, 1.85vw, 21px);
+  margin: 26px auto 0;
+  font-size: clamp(17.5px, 2vw, 22px);
   line-height: 1.5;
-  color: var(--on-dark-muted);
-  max-width: 42ch;
+  color: rgba(250, 248, 234, 0.88);
+  max-width: 44ch;
 }
 
 .cta-row {
-  margin-top: 32px;
+  margin-top: 34px;
   display: flex;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -347,13 +349,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .cta-store__big { font-size: 16px; font-weight: 700; }
 
 .hero__trust {
-  margin-top: 22px;
+  margin-top: 26px;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px 14px;
   font-size: 13.5px;
-  color: var(--on-dark-muted);
+  color: rgba(250, 248, 234, 0.82);
 }
 @media (max-width: 480px) {
   .hero__trust-sep--hide-sm { display: none; }
@@ -370,121 +373,26 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--teal-bright);
+  background: var(--orange-bright);
   opacity: 0.75;
 }
 .hero__trust-stat {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: var(--on-dark-muted);
+  color: rgba(250, 248, 234, 0.82);
 }
 .hero__explore {
-  margin-top: 20px;
+  margin-top: 22px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--orange-bright);
   transition: opacity 160ms ease, transform 160ms ease;
 }
-.hero__explore:hover { opacity: 0.9; transform: translateX(2px); }
-
-/* ── Phone Frame + Interactive Tabs ─────────────────────────────────────── */
-.device-wrap {
-  justify-self: center;
-  position: relative;
-  width: min(100%, 322px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-}
-.device-wrap--glow::before {
-  content: '';
-  position: absolute;
-  inset: 8% -14% 12% -14%;
-  background: radial-gradient(circle at 50% 45%, rgba(29, 181, 158, 0.24), rgba(236, 142, 47, 0.08) 55%, transparent 75%);
-  filter: blur(28px);
-  pointer-events: none;
-  z-index: 0;
-}
-.phone {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  aspect-ratio: 470 / 1024;
-  background: #0D1921;
-  border-radius: 44px;
-  padding: 9px;
-  border: 1px solid rgba(250, 248, 234, 0.16);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 36px 72px -18px rgba(0, 0, 0, 0.62),
-    0 14px 28px -8px rgba(0, 0, 0, 0.42);
-}
-.phone--on-light {
-  border-color: rgba(32, 54, 69, 0.22);
-  box-shadow:
-    0 28px 60px -20px rgba(24, 40, 53, 0.42),
-    0 10px 24px -8px rgba(24, 40, 53, 0.20);
-}
-.phone__screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 35px;
-  overflow: hidden;
-  background: var(--ink-deep);
-}
-.phone__screen img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 480ms ease;
-}
-.phone__screen img.is-active { opacity: 1; }
-
-.phone-tabs {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(24, 40, 53, 0.78);
-  border: 1px solid var(--on-dark-faint);
-}
-.phone-tabs--light {
-  background: rgba(32, 54, 69, 0.07);
-  border-color: var(--on-light-faint);
-}
-.phone-tab {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 6px 13px;
-  border-radius: 999px;
-  color: var(--on-dark-muted);
-  transition: background 180ms ease, color 180ms ease;
-}
-.phone-tab:hover { color: var(--on-dark); }
-.phone-tab.is-active {
-  background: var(--orange);
-  color: #182835;
-  font-weight: 600;
-}
-.phone-tabs--light .phone-tab { color: var(--on-light-muted); }
-.phone-tabs--light .phone-tab:hover { color: var(--ink); }
-.phone-tabs--light .phone-tab.is-active {
-  background: var(--ink);
-  color: var(--cream);
-}
+.hero__explore:hover { opacity: 0.92; transform: translateX(2px); }
 
 /* Seamless wave divider */
 .wave-divider {
@@ -766,14 +674,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   line-height: 1.35;
 }
 
-/* ── Section: Surf Journal (CREAM — Real 2.3 Journal & Stats phone) ────── */
+/* ── Section: Surf Journal (CREAM — Native Session & Stats cards) ──────── */
 .sessions {
   background: var(--cream);
   color: var(--on-light);
 }
 .sessions__grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.96fr 1.04fr;
   gap: clamp(36px, 5.5vw, 72px);
   align-items: center;
 }
@@ -793,6 +701,170 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   background: #fff;
   border: 1px solid var(--on-light-faint);
   color: var(--ink);
+}
+
+.journal-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.session-card {
+  background: #fff;
+  border: 1px solid rgba(21, 37, 48, 0.11);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 40px -26px rgba(21, 37, 48, 0.36);
+}
+.session-card__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.session-card__score {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #2E9E5B;
+  color: #fff;
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -6px rgba(46, 158, 91, 0.55);
+}
+.session-card__score--blue {
+  background: #3B82F6;
+  box-shadow: 0 6px 14px -6px rgba(59, 130, 246, 0.45);
+}
+.session-card__meta { min-width: 0; flex: 1; }
+.session-card__spot {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #152530;
+  line-height: 1.2;
+}
+.session-card__time {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--on-light-muted);
+}
+.session-card__stars {
+  display: inline-flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.session-card__stars svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--orange);
+  display: block;
+}
+.session-card__stars svg.is-empty {
+  fill: rgba(21, 37, 48, 0.16);
+}
+.session-card__chips {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.session-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid rgba(21, 37, 48, 0.09);
+  color: #152530;
+}
+.session-chip--accent {
+  background: rgba(236, 142, 47, 0.14);
+  border-color: rgba(236, 142, 47, 0.30);
+  color: #9A520B;
+}
+.session-card__note {
+  margin: 14px 0 0;
+  padding-top: 13px;
+  border-top: 1px dashed rgba(21, 37, 48, 0.12);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--on-light-muted);
+}
+.session-card--compact {
+  padding: 14px 18px;
+  border-radius: 16px;
+  opacity: 0.92;
+  box-shadow: 0 10px 24px -20px rgba(21, 37, 48, 0.30);
+}
+.session-card--compact .session-card__score {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 15.5px;
+}
+.session-card--compact .session-card__spot { font-size: 14.5px; }
+
+.journal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .journal-stats { grid-template-columns: 1fr 1fr; }
+  .journal-stat--span { grid-column: span 2; }
+}
+.journal-stat {
+  background: #fff;
+  border: 1px solid rgba(21, 37, 48, 0.11);
+  border-radius: 16px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.journal-stat--dark {
+  background: #152530;
+  border-color: #152530;
+  color: var(--cream);
+}
+.journal-stat__val {
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+  color: #152530;
+}
+.journal-stat--dark .journal-stat__val { color: var(--orange-bright); }
+.journal-stat__lbl {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-light-muted);
+}
+.journal-stat--dark .journal-stat__lbl { color: rgba(250, 248, 234, 0.72); }
+.journal-stat__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #152530;
+  margin-top: 2px;
+}
+.journal-stat__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
 }
 
 /* ── Section: 2,600+ spots (DARK — Uniform chips + single orange CTA) ──── */
@@ -925,9 +997,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   border-top: 1px dashed var(--on-light-faint);
 }
 
-/* ── Outro + final CTA (DARK with golden sunset surfer backdrop) ───────── */
+/* ── Outro + final CTA (DARK with deep aerial ocean swell bookend) ─────── */
 .outro {
-  background: #182835;
+  background: #152530;
   color: var(--on-dark);
   text-align: center;
   padding: clamp(88px, 12vw, 152px) var(--gutter);
@@ -939,8 +1011,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   content: '';
   position: absolute;
   inset: 0;
-  background: url('sunset_outro_bg.webp') center 42% / cover no-repeat;
-  opacity: 0.52;
+  background: url('ocean_hero_bg.webp') center / cover no-repeat;
+  opacity: 0.36;
   pointer-events: none;
   z-index: 0;
 }
@@ -948,7 +1020,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(24, 40, 53, 0.88) 0%, rgba(24, 40, 53, 0.52) 48%, rgba(24, 40, 53, 0.90) 100%);
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 42%, rgba(236, 142, 47, 0.14), transparent 68%),
+    linear-gradient(180deg, rgba(21, 37, 48, 0.88) 0%, rgba(21, 37, 48, 0.62) 50%, rgba(21, 37, 48, 0.94) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1134,10 +1208,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   </div>
 </nav>
 
-<!-- ─── HERO (DARK + ocean swell photo -> seamless cream wave) ────────── -->
+<!-- ─── HERO (DARK + Full-bleed golden-hour surfer -> cream wave) ─────── -->
 <section class="hero" id="hero" data-nav-theme="dark">
-  <div class="container hero__grid">
-    <div class="hero__copy">
+  <div class="container">
+    <div class="hero__inner">
       <p class="hero__tag">Forecasts matched to you</p>
 
       <h1 class="hero__headline">
@@ -1192,27 +1266,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 
       <a class="hero__explore" href="/surf-forecast">Check a live forecast on the web →</a>
     </div>
-
-    <div class="device-wrap device-wrap--glow" id="heroDevice">
-      <div class="phone">
-        <div class="phone__screen" id="heroScreen">
-          <img src="home_v23.webp" alt="WaveCheck home screen with personalized scores" class="is-active" fetchpriority="high" width="470" height="1024">
-          <img src="spot_v23.webp" alt="WaveCheck spot forecast with swell arrows and tide curve" loading="lazy" width="470" height="1024">
-          <img src="map_v23.webp" alt="WaveCheck interactive world surf map" loading="lazy" width="470" height="1024">
-          <img src="sessions_v23.webp" alt="WaveCheck surf session journal" loading="lazy" width="470" height="1024">
-        </div>
-      </div>
-      <div class="phone-tabs" role="tablist" aria-label="App screen preview">
-        <button type="button" class="phone-tab is-active" data-hero-screen="0" role="tab" aria-selected="true">Home</button>
-        <button type="button" class="phone-tab" data-hero-screen="1" role="tab" aria-selected="false">Spot</button>
-        <button type="button" class="phone-tab" data-hero-screen="2" role="tab" aria-selected="false">Map</button>
-        <button type="button" class="phone-tab" data-hero-screen="3" role="tab" aria-selected="false">Sessions</button>
-      </div>
-    </div>
   </div>
 
   <svg class="wave-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,34 C240,8 480,58 720,30 C960,2 1200,52 1440,24 L1440,72 L0,72 Z" fill="rgba(10,142,125,0.22)"/>
+    <path d="M0,34 C240,8 480,58 720,30 C960,2 1200,52 1440,24 L1440,72 L0,72 Z" fill="rgba(236,142,47,0.16)"/>
     <path d="M0,48 C280,22 520,68 760,44 C1020,18 1240,60 1440,38 L1440,72 L0,72 Z" fill="#FAF8EA"/>
   </svg>
 </section>
@@ -1338,16 +1395,61 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       </div>
     </div>
 
-    <div class="reveal device-wrap" id="journalDevice">
-      <div class="phone phone--on-light">
-        <div class="phone__screen" id="journalScreen">
-          <img src="sessions_v23.webp" alt="WaveCheck surf session journal" class="is-active" loading="lazy" width="470" height="1024">
-          <img src="stats_v23.webp" alt="WaveCheck personal surf stats" loading="lazy" width="470" height="1024">
+    <div class="reveal journal-showcase" aria-label="Example WaveCheck logged sessions and personal stats">
+      <div class="session-card">
+        <div class="session-card__top">
+          <div class="session-card__score">9</div>
+          <div class="session-card__meta">
+            <p class="session-card__spot">Supertubos</p>
+            <p class="session-card__time">Sat · 07:30 · 1h 45m</p>
+          </div>
+          <div class="session-card__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+        <div class="session-card__chips">
+          <span class="session-chip">1.5m @ 13s</span>
+          <span class="session-chip">Offshore 11 km/h</span>
+          <span class="session-chip">Rising tide</span>
+          <span class="session-chip session-chip--accent">Shortboard</span>
+        </div>
+        <p class="session-card__note">"Clean offshore lines on the early push. Best lefts all week."</p>
+      </div>
+
+      <div class="session-card session-card--compact">
+        <div class="session-card__top">
+          <div class="session-card__score session-card__score--blue">7</div>
+          <div class="session-card__meta">
+            <p class="session-card__spot">Ribeira d'Ilhas</p>
+            <p class="session-card__time">Thu · 16:00 · 1.2m @ 11s · Cross-off</p>
+          </div>
+          <div class="session-card__stars" aria-label="4 out of 5 stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="is-empty" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
         </div>
       </div>
-      <div class="phone-tabs phone-tabs--light" role="tablist" aria-label="Surf journal views">
-        <button type="button" class="phone-tab is-active" data-journal-screen="0" role="tab" aria-selected="true">Journal</button>
-        <button type="button" class="phone-tab" data-journal-screen="1" role="tab" aria-selected="false">Stats</button>
+
+      <div class="journal-stats">
+        <div class="journal-stat journal-stat--dark">
+          <span class="journal-stat__val">42</span>
+          <span class="journal-stat__lbl">Sessions</span>
+        </div>
+        <div class="journal-stat">
+          <span class="journal-stat__val">58h</span>
+          <span class="journal-stat__lbl">Water time</span>
+        </div>
+        <div class="journal-stat journal-stat--span">
+          <span class="journal-stat__lbl">Unlocked</span>
+          <span class="journal-stat__badge"><span class="journal-stat__dot" aria-hidden="true"></span>Dawn Patrol</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1633,73 +1735,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
       scoreEl.textContent = p.score;
       verdictEl.textContent = p.verdict;
       dividerEl.textContent = p.divider;
-    });
-  });
-})();
-
-// Hero phone screen switcher + gentle auto-rotate
-(function () {
-  const device = document.getElementById('heroDevice');
-  const screen = document.getElementById('heroScreen');
-  if (!screen) return;
-  const imgs = Array.from(screen.querySelectorAll('img'));
-  const tabs = Array.from(document.querySelectorAll('[data-hero-screen]'));
-  if (imgs.length < 2) return;
-
-  let active = 0;
-  let paused = false;
-  let timer = null;
-
-  const setActive = (idx) => {
-    active = idx;
-    imgs.forEach((img, i) => img.classList.toggle('is-active', i === active));
-    tabs.forEach((tab, i) => {
-      const on = i === active;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-  };
-
-  const start = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => { if (!paused) setActive((active + 1) % imgs.length); }, 4500);
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = Number(tab.dataset.heroScreen);
-      if (!Number.isNaN(idx)) {
-        setActive(idx);
-        paused = true;
-        if (timer) { clearInterval(timer); timer = null; }
-      }
-    });
-  });
-
-  if (device) {
-    device.addEventListener('mouseenter', () => { paused = true; });
-    device.addEventListener('mouseleave', () => { if (timer) paused = false; });
-  }
-  start();
-})();
-
-// Surf journal phone switcher (Journal / Stats)
-(function () {
-  const screen = document.getElementById('journalScreen');
-  if (!screen) return;
-  const imgs = Array.from(screen.querySelectorAll('img'));
-  const tabs = Array.from(document.querySelectorAll('[data-journal-screen]'));
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = Number(tab.dataset.journalScreen);
-      if (Number.isNaN(idx)) return;
-      imgs.forEach((img, i) => img.classList.toggle('is-active', i === idx));
-      tabs.forEach((b, i) => {
-        const on = i === idx;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
     });
   });
 })();
